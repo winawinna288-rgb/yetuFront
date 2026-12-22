@@ -1,0 +1,83 @@
+<section class="space-y-6">
+  @if (loading()) {
+    <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]" role="status" aria-label="Chargement du compte fidélité">
+      <div class="space-y-5 rounded-3xl border border-slate-200/80 bg-white/80 p-6 dark:border-white/10 dark:bg-slate-900/65">
+        <hlm-skeleton class="h-4 w-32" /><hlm-skeleton class="h-12 w-48" /><hlm-skeleton class="h-3 w-full" />
+      </div>
+      <div class="space-y-4 rounded-3xl border border-slate-200/80 bg-white/80 p-6 dark:border-white/10 dark:bg-slate-900/65">
+        <hlm-skeleton class="h-5 w-40" /><hlm-skeleton class="h-4 w-full" /><hlm-skeleton class="h-4 w-2/3" />
+      </div>
+      <span class="sr-only">Chargement de vos points fidélité…</span>
+    </div>
+  } @else if (error()) {
+    <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-5 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/25 dark:text-rose-300" role="alert">
+      <p>{{ error() }}</p>
+      <button hlmBtn variant="outline" class="mt-4" type="button" (click)="loadAccount()">Réessayer</button>
+    </div>
+  } @else if (account(); as loyalty) {
+    <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+      <article class="relative isolate overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-cyan-50 p-6 shadow-sm dark:border-emerald-900/60 dark:from-emerald-950/55 dark:via-slate-900 dark:to-cyan-950/35 sm:p-8">
+        <div class="pointer-events-none absolute -right-10 -top-12 -z-10 size-48 rounded-full bg-emerald-300/25 blur-3xl dark:bg-emerald-400/10"></div>
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Points disponibles</p>
+            <p class="mt-2 text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl">{{ loyalty.points | number:'1.0-0' }}</p>
+          </div>
+          <span class="rounded-full border border-emerald-300/70 bg-white/75 px-3 py-1.5 text-sm font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">{{ levelLabel(loyalty) }}</span>
+        </div>
+        <div class="mt-8">
+          <div class="mb-2 flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
+            <span>{{ loyalty.points_cumules ?? loyalty.points }} points cumulés</span>
+            @if (pointsToNextLevel(loyalty) !== null) {
+              <span>{{ pointsToNextLevel(loyalty) | number:'1.0-0' }} pts avant {{ nextLevel(loyalty) }}</span>
+            } @else {
+              <span>{{ nextLevel(loyalty) }}</span>
+            }
+          </div>
+          <div class="h-2.5 overflow-hidden rounded-full bg-emerald-950/10 dark:bg-white/10" role="progressbar" [attr.aria-valuenow]="progress(loyalty)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progression vers le niveau ' + nextLevel(loyalty)">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-[width] duration-500" [style.width.%]="progress(loyalty)"></div>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">Votre solde et votre niveau sont synchronisés avec le programme de fidélité de cette boutique.</p>
+        </div>
+      </article>
+
+      <article class="rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/65 sm:p-7">
+        <div class="flex size-11 items-center justify-center rounded-2xl bg-emerald-100 text-xl text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300" aria-hidden="true">✦</div>
+        <h2 class="mt-5 text-lg font-semibold text-slate-950 dark:text-white">Votre parcours</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Chaque achat peut enrichir votre solde selon les règles du programme de cette boutique.</p>
+        <div class="mt-5 flex items-center justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-sm dark:border-white/10 dark:bg-slate-950/40">
+          <span class="text-slate-600 dark:text-slate-400">Niveau actuel</span>
+          <span class="font-semibold text-slate-950 dark:text-white">{{ levelLabel(loyalty) }}</span>
+        </div>
+      </article>
+    </div>
+
+    <article class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-sm dark:border-white/10 dark:bg-slate-900/65">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200/80 px-5 py-5 dark:border-white/10 sm:px-6">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-950 dark:text-white">Activité des points</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Les dernières opérations enregistrées sur votre compte.</p>
+        </div>
+        <span class="text-xs text-slate-500 dark:text-slate-400">{{ loyalty.transactions?.length ?? 0 }} opération{{ (loyalty.transactions?.length ?? 0) === 1 ? '' : 's' }}</span>
+      </div>
+      @if (!loyalty.transactions?.length) {
+        <p class="px-5 py-10 text-center text-sm text-slate-600 dark:text-slate-400 sm:px-6">Aucune opération de fidélité pour le moment.</p>
+      } @else {
+        <ul class="divide-y divide-slate-200/80 dark:divide-white/10">
+          @for (transaction of loyalty.transactions; track transaction.id) {
+            <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
+              <div class="flex min-w-0 items-center gap-3">
+                <span [class]="transaction.points >= 0 ? 'flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-sm font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-sm font-semibold text-rose-700 dark:bg-rose-950 dark:text-rose-300'" aria-hidden="true">{{ transaction.points >= 0 ? '+' : '−' }}</span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-medium text-slate-950 dark:text-white">{{ transaction.raison || transactionLabel(transaction.type) }}</p>
+                  <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ transactionLabel(transaction.type) }} · {{ transaction.date_transaction | date:'mediumDate' }}</p>
+                </div>
+              </div>
+              <p [class]="transaction.points >= 0 ? 'shrink-0 text-sm font-semibold text-emerald-700 dark:text-emerald-300' : 'shrink-0 text-sm font-semibold text-rose-700 dark:text-rose-300'">{{ transaction.points > 0 ? '+' : '' }}{{ transaction.points | number:'1.0-0' }} pts</p>
+            </li>
+          }
+        </ul>
+      }
+    </article>
+  }
+</section>

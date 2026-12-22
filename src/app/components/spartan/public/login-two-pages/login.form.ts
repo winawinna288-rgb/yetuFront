@@ -7,7 +7,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { firstValueFrom } from 'rxjs';
-import { AuthUsers } from '../../../../core/services/auth-User';
+import { AuthUsers } from '../../../../core/services/auth-Tenant';
 import { TenantContextService } from '../../../../core/services/tenant-context';
 
 @Component({

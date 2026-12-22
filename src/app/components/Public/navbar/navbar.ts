@@ -33,9 +33,20 @@ import {
 })
 export class Navbar {
 	themeService = inject(ThemeService);
+	mobileMenuOpen = false;
+
 	public toggleTheme(): void {
 		this.themeService.toggleDarkMode();
 	}
+
+	public toggleMobileMenu(): void {
+		this.mobileMenuOpen = !this.mobileMenuOpen;
+	}
+
+	public closeMobileMenu(): void {
+		this.mobileMenuOpen = false;
+	}
+
   protected readonly _components = [
 		{
 			title: 'Alert Dialog',

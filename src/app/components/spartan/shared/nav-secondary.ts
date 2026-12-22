@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideLifeBuoy, lucideSend } from '@ng-icons/lucide';
+import { lucideStore } from '@ng-icons/lucide';
 import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
+import type { NavSecondaryItem } from './data';
 
 @Component({
 	selector: 'spartan-nav-secondary',
 	imports: [HlmSidebarImports, NgIcon, RouterLink],
-	providers: [provideIcons({ lucideLifeBuoy, lucideSend })],
+	providers: [provideIcons({ lucideStore })],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
 		<hlm-sidebar-group>
@@ -15,10 +16,17 @@ import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
 				<ul hlmSidebarMenu>
 					@for (item of items(); track $index) {
 						<li hlmSidebarMenuItem>
-							<a hlmSidebarMenuButton size="sm" [routerLink]="item.url">
-								<ng-icon [name]="item.icon" />
-								{{ item.title }}
-							</a>
+							@if (isExternalUrl(item.url)) {
+								<a hlmSidebarMenuButton size="sm" [href]="item.url">
+									<ng-icon [name]="item.icon" />
+									{{ item.title }}
+								</a>
+							} @else {
+								<a hlmSidebarMenuButton size="sm" [routerLink]="item.url">
+									<ng-icon [name]="item.icon" />
+									{{ item.title }}
+								</a>
+							}
 						</li>
 					}
 				</ul>
@@ -27,11 +35,9 @@ import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
 	`,
 })
 export class NavSecondary {
-	public readonly items = input.required<
-		{
-			title: string;
-			url: string;
-			icon: string;
-		}[]
-	>();
+	public readonly items = input.required<NavSecondaryItem[]>();
+
+	protected isExternalUrl(url: string): boolean {
+		return /^https?:\/\//i.test(url);
+	}
 }

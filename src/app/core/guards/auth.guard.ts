@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivateFn, CanDeactivateFn, RedirectCommand, Router, RouterStateSnapshot } from '@angular/router';
-import { AuthUsers } from '../services/auth-User';
+import { AuthUsers } from '../services/auth-Tenant';
 import { Form } from '@angular/forms';
 
 /**
@@ -19,11 +19,19 @@ import { Form } from '@angular/forms';
 // };
 
 export const authGuard: CanActivateFn =(
-  route:ActivatedRouteSnapshot,
-  state:RouterStateSnapshot,
+  _route: ActivatedRouteSnapshot,
+  _state: RouterStateSnapshot,
 )=>{
-  const authService = inject(AuthUsers)
-  return authService.isAuthenticated()
+  const authService = inject(AuthUsers);
+
+  // Le SSO transmet le jeton dans le fragment (jamais dans la requête HTTP).
+  const ssoToken = new URLSearchParams(window.location.hash.slice(1)).get('access_token');
+  if (ssoToken) {
+    authService.acceptSsoToken(ssoToken);
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+  }
+
+  return authService.isAuthenticated() ? true : inject(Router).createUrlTree(['/login']);
 }
 
 // export const unsavedChangesGuard: CanDeactivateFn<Form> =(

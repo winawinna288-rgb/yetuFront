@@ -1,71 +1,28 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmNavigationMenuImports } from '@spartan-ng/helm/navigation-menu';
-import { ThemeService } from '../../spartan/shared/themes';
-import { inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-	lucideCircle,
-	lucideCheck,
-	lucideInfo,
-	lucideSun,
-	lucideMoon,
-	lucideMenu,
-	lucideX
-} from '@ng-icons/lucide';
+import { lucideHeart, lucideMoon, lucideShoppingCart, lucideStore, lucideSun } from '@ng-icons/lucide';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { InputButtonGroup } from '../../spartan/inputProduct';
+import { DropdownIcons } from '../../spartan/loginbutton';
+import { ThemeService } from '../../spartan/shared/themes';
+import { TenantAccountContextService } from '../../../core/services/tenant-account-context';
 
 @Component({
-  imports: [RouterLink, HlmButtonImports, HlmNavigationMenuImports, AsyncPipe, NgIcon],
-  providers: [provideIcons({
-		lucideCircle,
-		lucideCheck,
-		lucideInfo,
-		lucideSun,
-		lucideMoon,
-		lucideMenu,
-		lucideX
-	  })],
-  selector: 'app-navabar-tenant',
-  styleUrl: './navabar-tenant.css',
+  selector: 'app-store-navbar',
+  standalone: true,
+  imports: [RouterLink, NgIcon, HlmButtonImports, InputButtonGroup, AsyncPipe, DropdownIcons],
+  providers: [provideIcons({ lucideStore, lucideShoppingCart, lucideHeart, lucideSun, lucideMoon })],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './navabar-tenant.html',
+  styleUrl: './navabar-tenant.css',
 })
 export class NavabarTenant {
-	themeService = inject(ThemeService);
-	public toggleTheme(): void {
-		this.themeService.toggleDarkMode();
-	}
-  protected readonly _components = [
-		{
-			title: 'Alert Dialog',
-			description: 'A modal dialog that interrupts the user with important content and expects a response.',
-			href: '/components/alert-dialog',
-		},
-		{
-			title: 'Hover Card',
-			description: 'For sighted users to preview content available behind a link.',
-			href: '/components/hover-card',
-		},
-		{
-			title: 'Progress',
-			description: 'Displays an indicator showing the completion progress of a task.',
-			href: '/components/progress',
-		},
-		{
-			title: 'Scroll Area',
-			description: 'Visually or semantically separates content.',
-			href: '/components/scroll-area',
-		},
-		{
-			title: 'Tabs',
-			description: 'A set of layered content panels displayed one at a time.',
-			href: '/components/tabs',
-		},
-		{
-			title: 'Tooltip',
-			description: 'A popup that displays information on hover or focus.',
-			href: '/components/tooltip',
-		},
-	];
+  readonly accountContext = inject(TenantAccountContextService);
+  readonly themeService = inject(ThemeService);
+
+  toggleTheme(): void {
+    this.themeService.toggleDarkMode();
+  }
 }

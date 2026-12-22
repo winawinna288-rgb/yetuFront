@@ -1,0 +1,85 @@
+<section class="space-y-6">
+  @if (error()) {
+    <p class="rounded-2xl border border-rose-200 bg-rose-50/80 p-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/25 dark:text-rose-300" role="alert">{{ error() }}</p>
+  }
+
+  <form class="rounded-3xl border border-slate-200/80 bg-white/85 p-5 shadow-sm dark:border-white/10 dark:bg-slate-900/70 sm:p-6" (ngSubmit)="save()">
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-semibold text-slate-950 dark:text-white">{{ editingId() ? 'Modifier une adresse' : 'Ajouter une adresse' }}</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Les champs obligatoires sont marqués d’un astérisque.</p>
+      </div>
+      @if (editingId()) { <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Modification en cours</span> }
+    </div>
+
+    <div class="grid gap-x-4 gap-y-4 sm:grid-cols-2">
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 sm:col-span-2">Adresse <span class="text-rose-600">*</span><input hlmInput name="rue" [(ngModel)]="form.rue" placeholder="Numéro et nom de rue" required /></label>
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 sm:col-span-2">Complément<input hlmInput name="complement" [(ngModel)]="form.complement" placeholder="Appartement, étage… (facultatif)" /></label>
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">Code postal <span class="text-rose-600">*</span><input hlmInput name="code_postal" [(ngModel)]="form.code_postal" autocomplete="postal-code" required /></label>
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">Ville <span class="text-rose-600">*</span><input hlmInput name="ville" [(ngModel)]="form.ville" autocomplete="address-level2" required /></label>
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">Pays <span class="text-rose-600">*</span><input hlmInput name="pays" [(ngModel)]="form.pays" autocomplete="country-name" required /></label>
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">Téléphone<input hlmInput name="telephone" [(ngModel)]="form.telephone" autocomplete="tel" type="tel" /></label>
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">Type d’adresse
+        <div hlmSelect [value]="form.type" (valueChange)="setType($event)"><button type="button" hlmSelectTrigger class="w-full"><hlm-select-value /></button><hlm-select-content hlmSelectPortal><hlm-select-item value="livraison">Livraison</hlm-select-item><hlm-select-item value="facturation">Facturation</hlm-select-item></hlm-select-content></div>
+      </label>
+      <label hlmLabel class="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">Adresse par défaut
+        <div hlmSelect [value]="form.est_defaut ? 'true' : 'false'" (valueChange)="setDefaultChoice($event)"><button type="button" hlmSelectTrigger class="w-full"><hlm-select-value /></button><hlm-select-content hlmSelectPortal><hlm-select-item value="true">Oui</hlm-select-item><hlm-select-item value="false">Non</hlm-select-item></hlm-select-content></div>
+      </label>
+    </div>
+
+    <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-200/80 pt-4 dark:border-white/10">
+      <button hlmBtn type="submit" [disabled]="saving()">@if (saving()) { <hlm-spinner aria-label="Enregistrement en cours" /> }{{ saving() ? 'Enregistrement…' : editingId() ? 'Enregistrer les modifications' : 'Enregistrer l’adresse' }}</button>
+      @if (editingId()) { <button hlmBtn variant="outline" type="button" (click)="resetForm()">Annuler</button> }
+    </div>
+  </form>
+
+  <div class="flex items-end justify-between gap-3">
+    <div><h2 class="text-lg font-semibold text-slate-950 dark:text-white">Adresses enregistrées</h2><p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Choisissez une adresse par défaut ou mettez vos informations à jour.</p></div>
+    @if (!loading() && !error()) { <span class="shrink-0 rounded-full border border-slate-200 bg-white/75 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300">{{ addresses().length }}</span> }
+  </div>
+
+  @if (loading()) {
+    <ul class="space-y-3" role="status" aria-label="Chargement des adresses">
+      @for (row of [1, 2, 3]; track row) { <li class="space-y-3 rounded-2xl border border-slate-200/80 bg-white/80 p-4 dark:border-white/10 dark:bg-slate-900/65"><hlm-skeleton class="h-5 w-48" /><hlm-skeleton class="h-4 w-72 max-w-full" /><hlm-skeleton class="h-8 w-44" /></li> }
+      <span class="sr-only">Chargement des adresses…</span>
+    </ul>
+  } @else if (!addresses().length) {
+    <p class="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-center text-sm text-slate-600 dark:border-white/15 dark:bg-slate-900/45 dark:text-slate-400">Aucune adresse enregistrée. Ajoutez votre première adresse avec le formulaire ci-dessus.</p>
+  } @else {
+    <ul class="grid gap-3 xl:grid-cols-2">
+      @for (address of addresses(); track address.id) {
+        <li class="rounded-2xl border border-slate-200/80 bg-white/85 p-4 shadow-sm dark:border-white/10 dark:bg-slate-900/70 sm:p-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2"><h3 class="font-semibold text-slate-950 dark:text-white">{{ address.rue }}</h3>@if (address.est_defaut) { <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300">Par défaut</span> }</div>
+              @if (address.complement) { <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ address.complement }}</p> }
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ address.code_postal }} {{ address.ville }}, {{ address.pays }}</p>
+              @if (address.telephone) { <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ address.telephone }}</p> }
+              <p class="mt-2 text-xs capitalize text-slate-500 dark:text-slate-400">Adresse de {{ address.type }}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button hlmBtn variant="outline" type="button" (click)="edit(address)">Modifier</button>
+              @if (!address.est_defaut) { <button hlmBtn variant="outline" type="button" [disabled]="settingDefaultId() === address.id" (click)="setDefault(address)">@if (settingDefaultId() === address.id) { <hlm-spinner aria-label="Mise à jour en cours" /> }Définir par défaut</button> }
+              <button hlmBtn variant="destructive" type="button" [hlmAlertDialogTriggerFor]="deleteDialog" (click)="askDelete(address)">Supprimer</button>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+
+  <hlm-alert-dialog #deleteDialog>
+    <ng-template hlmAlertDialogPortal>
+      <hlm-alert-dialog-content>
+        <hlm-alert-dialog-header>
+          <h2 hlmAlertDialogTitle>Supprimer cette adresse ?</h2>
+          <p hlmAlertDialogDescription>L’adresse « {{ pendingDelete()?.rue }} » sera supprimée de votre compte.</p>
+        </hlm-alert-dialog-header>
+        <hlm-alert-dialog-footer>
+          <button hlmAlertDialogCancel [disabled]="deleting()">Annuler</button>
+          <button hlmAlertDialogAction variant="destructive" [disabled]="deleting()" (click)="confirmDelete(deleteDialog)">@if (deleting()) { <hlm-spinner aria-label="Suppression en cours" /> }{{ deleting() ? 'Suppression…' : 'Supprimer' }}</button>
+        </hlm-alert-dialog-footer>
+      </hlm-alert-dialog-content>
+    </ng-template>
+  </hlm-alert-dialog>
+</section>

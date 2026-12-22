@@ -1,1 +1,97 @@
-<p>order-admin works!</p>
+<section class="space-y-5">
+  <header class="flex flex-wrap items-start justify-between gap-4"><div><h1 class="text-2xl font-semibold">Commandes de la boutique</h1><p class="mt-1 text-sm text-muted-foreground">Commandes reçues par ce tenant.</p></div><a hlmBtn [href]="filamentCreateUrl" target="_blank" rel="noopener noreferrer">Créer une commande</a></header>
+  @if (loading()) {
+    <div class="space-y-3 rounded-lg border p-4" role="status" aria-label="Chargement des commandes">
+      <div class="grid grid-cols-5 gap-4 border-b pb-3">@for (column of [1, 2, 3, 4, 5]; track column) { <hlm-skeleton class="h-4 w-full" /> }</div>
+      @for (row of [1, 2, 3, 4, 5]; track row) { <div class="grid grid-cols-5 items-center gap-4 py-2">@for (column of [1, 2, 3, 4, 5]; track column) { <hlm-skeleton class="h-5 w-full" /> }</div> }
+      <span class="sr-only">Chargement des commandes…</span>
+    </div>
+  }
+  @else if (error()) {
+    <p class="rounded-lg border border-destructive/40 p-4 text-sm text-destructive" role="alert">{{ error() }}</p>
+  } @else {
+    @if (statusError()) { <p class="rounded-lg border border-destructive/40 p-3 text-sm text-destructive" role="alert">{{ statusError() }}</p> }
+    @if (!totalOrders()) {
+      <p class="rounded-lg border p-4 text-sm text-muted-foreground">Aucune commande pour le moment.</p>
+    } @else {
+      <section class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm" aria-label="Tableau des commandes">
+        <div class="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center">
+          <label class="w-full sm:max-w-sm sm:flex-none">
+            <span class="sr-only">Rechercher une commande</span>
+            <input hlmInput type="search" class="w-full" placeholder="Rechercher une référence, un client…" [value]="searchTerm()" (input)="setSearchTerm($event)" />
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <div hlmSelect class="min-w-44" [value]="statusFilter()" (valueChange)="setStatusFilter($event)">
+              <button type="button" hlmSelectTrigger class="w-full"><hlm-select-value placeholder="Tous les statuts" /></button>
+              <hlm-select-content *hlmSelectPortal>
+                <hlm-select-item value="all">Tous les statuts</hlm-select-item>
+                <hlm-select-item value="en_attente">En attente</hlm-select-item>
+                <hlm-select-item value="en_cours">En cours</hlm-select-item>
+                <hlm-select-item value="termine">Terminée</hlm-select-item>
+                <hlm-select-item value="annule">Annulée</hlm-select-item>
+                <hlm-select-item value="rejete">Rejetée</hlm-select-item>
+              </hlm-select-content>
+            </div>
+            <button hlmBtn variant="outline" type="button" [hlmDropdownMenuTrigger]="columnsMenu">Colonnes</button>
+            <ng-template #columnsMenu>
+              <hlm-dropdown-menu class="min-w-48 rounded-xl">
+                <hlm-dropdown-menu-label>Colonnes visibles</hlm-dropdown-menu-label>
+                <hlm-dropdown-menu-separator />
+                @for (column of tableColumns; track column.key) {
+                  <button hlmDropdownMenuItem type="button" (click)="toggleColumn(column.key)"><span class="inline-flex size-4 items-center justify-center rounded border border-border text-xs">{{ isColumnVisible(column.key) ? '✓' : '' }}</span>{{ column.label }}</button>
+                }
+              </hlm-dropdown-menu>
+            </ng-template>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 text-xs text-muted-foreground">
+          <span>{{ totalOrders() }} commande(s)</span>
+          <span aria-live="polite">{{ selectedOrderIds().size }} sélectionnée(s)</span>
+        </div>
+        @if (!filteredOrders().length) {
+          <p class="p-8 text-center text-sm text-muted-foreground">Aucune commande ne correspond à ces filtres.</p>
+        } @else {
+          <div hlmTableContainer>
+            <table hlmTable class="min-w-[760px] text-left text-sm">
+              <thead hlmTHead class="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+                <tr hlmTr>
+                  <th hlmTh class="w-12 px-4 py-3"><input type="checkbox" class="size-4 rounded border-border accent-primary" [checked]="allFilteredOrdersSelected()" aria-label="Sélectionner toutes les commandes affichées" (change)="toggleFilteredSelection()" /></th>
+                  @for (column of tableColumns; track column.key) {
+                    @if (isColumnVisible(column.key)) {
+                      <th hlmTh class="px-3 py-3" [attr.aria-sort]="sortKey() === column.key ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'"><button type="button" class="inline-flex items-center gap-2 font-semibold hover:text-foreground" (click)="sortBy(column.key)">{{ column.label }}<span aria-hidden="true">{{ sortIndicator(column.key) }}</span></button></th>
+                    }
+                  }
+                </tr>
+              </thead>
+              <tbody hlmTBody class="divide-y divide-border">
+                @for (order of filteredOrders(); track order.id) {
+                  <tr hlmTr class="transition-colors hover:bg-muted/30" [class.bg-muted/40]="isOrderSelected(order.id)">
+                    <td hlmTd class="px-4 py-3"><input type="checkbox" class="size-4 rounded border-border accent-primary" [checked]="isOrderSelected(order.id)" [attr.aria-label]="'Sélectionner la commande ' + order.numero_commande" (change)="toggleOrderSelection(order.id)" /></td>
+                    @for (column of tableColumns; track column.key) {
+                      @if (isColumnVisible(column.key)) {
+                        <td hlmTd class="px-3 py-3" [class.text-right]="column.key === 'total'">
+                          @switch (column.key) {
+                            @case ('numero_commande') { <span class="font-medium">{{ order.numero_commande }}</span> }
+                            @case ('client') { <div class="min-w-40"><p class="font-medium">{{ order.client }}</p>@if (order.client_email) { <p class="text-xs text-muted-foreground">{{ order.client_email }}</p> }</div> }
+                            @case ('date_commande') { {{ order.date_commande | date:'mediumDate' }} }
+                            @case ('statut') { <div class="flex min-w-44 items-center gap-2"><div hlmSelect [value]="order.statut" [disabled]="updatingOrderId() === order.id" (valueChange)="changeStatus(order, $event)" [attr.aria-label]="'Statut de la commande ' + order.numero_commande"><button type="button" hlmSelectTrigger class="w-full"><hlm-select-value /></button><hlm-select-content *hlmSelectPortal><hlm-select-item value="en_attente">En attente</hlm-select-item><hlm-select-item value="en_cours">En cours</hlm-select-item><hlm-select-item value="termine">Terminée</hlm-select-item><hlm-select-item value="annule">Annulée</hlm-select-item><hlm-select-item value="rejete">Rejetée</hlm-select-item></hlm-select-content></div>@if (updatingOrderId() === order.id) { <hlm-spinner aria-label="Mise à jour du statut" /> }</div> }
+                            @case ('total') { <span class="font-semibold">{{ order.total | number:'1.0-2' }}</span> }
+                          }
+                        </td>
+                      }
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+      <nav class="flex flex-wrap items-center justify-end gap-3 text-sm" aria-label="Pagination des commandes">
+        <button hlmBtn variant="outline" type="button" (click)="changePage(page() - 1)" [disabled]="page() <= 1">Précédent</button>
+        <span>Page {{ page() }} / {{ lastPage() }}</span>
+        <button hlmBtn variant="outline" type="button" (click)="changePage(page() + 1)" [disabled]="page() >= lastPage()">Suivant</button>
+      </nav>
+    }
+  }
+</section>

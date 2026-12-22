@@ -2,7 +2,7 @@ import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
-import { AuthUsers } from '../services/auth-User';
+import { AuthUsers } from '../services/auth-Tenant';
 
 /**
  * Intercepteur HTTP pour :

@@ -1,86 +1,187 @@
-<header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-    <section class="grid grid-cols-3 items-center h-[8vh] w-[90vw] md:w-[80vw] mx-auto">
-        
-        <!-- 1. Left: Brand Logo -->
-        <div class="flex items-center">
-            <a routerLink="/" class="text-xl font-bold tracking-tight cursor-pointer">
-                Logo
-            </a>
-        </div>
+<header class="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/80 transition-colors">
+	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+		
+		<!-- 1. Left: Brand Logo -->
+		<div class="flex items-center gap-8">
+			<a routerLink="/" class="flex items-center gap-2.5 group transition-opacity hover:opacity-90">
+				<div class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold shadow-xs transition-transform group-hover:scale-105">
+					<span class="text-base tracking-tight font-extrabold">Y</span>
+				</div>
+				<div class="flex items-baseline">
+					<span class="text-xl font-bold tracking-tight text-foreground">Yetu</span>
+					<span class="text-xl font-bold tracking-tight text-primary">fy</span>
+				</div>
+			</a>
+		</div>
 
-        <!-- 2. Center: Navigation Menu (Hidden on mobile, visible on desktop) -->
-        <!-- <nav hlmNavigationMenu class="hidden md:flex justify-center">
-            <ul hlmNavigationMenuList class="flex items-center gap-6">
-                <li hlmNavigationMenuItem>
-                    <button hlmNavigationMenuTrigger>Entreprises</button>
-                    <hlm-navigation-menu-content *hlmNavigationMenuPortal>
-                        <ul class="w-96 p-2">
-                            <li>
-                                <a hlmNavigationMenuLink routerLink="/documentation/introduction" class="block p-2 rounded-md hover:bg-muted transition">
-                                    <div class="flex flex-col gap-1 text-sm">
-                                        <div class="leading-none font-medium">Introduction</div>
-                                        <div class="text-muted-foreground line-clamp-2">Re-usable components built with Tailwind CSS.</div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li>
-                                <a hlmNavigationMenuLink routerLink="/documentation/installation" class="block p-2 rounded-md hover:bg-muted transition">
-                                    <div class="flex flex-col gap-1 text-sm">
-                                        <div class="leading-none font-medium">Installation</div>
-                                        <div class="text-muted-foreground line-clamp-2">
-                                            How to install dependencies and structure your app.
-                                        </div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li>
-                                <a hlmNavigationMenuLink routerLink="/documentation/typography" class="block p-2 rounded-md hover:bg-muted transition">
-                                    <div class="flex flex-col gap-1 text-sm">
-                                        <div class="leading-none font-medium">Typography</div>
-                                        <div class="text-muted-foreground line-clamp-2">Styles for headings, paragraphs, lists...etc</div>
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
-                    </hlm-navigation-menu-content>
-                </li>
-                <li hlmNavigationMenuItem>
-                    <a routerLink="/produits" class="text-sm font-medium transition-colors hover:text-primary">Produits</a>
-                </li>
-                <li hlmNavigationMenuItem>
-                    <a routerLink="/services" class="text-sm font-medium transition-colors hover:text-primary">Service</a>
-                </li>
-                <li hlmNavigationMenuItem>
-                    <a routerLink="/about" class="text-sm font-medium transition-colors hover:text-primary">A propos</a>
-                </li>
-            </ul>
-        </nav> -->
+		<!-- 2. Center: Spartan Navigation Menu -->
+		<nav hlmNavigationMenu class="hidden md:flex">
+			<ul hlmNavigationMenuList class="flex items-center gap-1">
+				
+				<!-- Choisir Yetufy Link -->
+				<li hlmNavigationMenuItem>
+					<a hlmNavigationMenuLink routerLink="/documentation/introduction" class="text-sm font-medium transition-colors hover:text-primary">
+						Choisir Yetufy
+					</a>
+				</li>
 
-        <!-- 3. Right: E-commerce Actions & Auth -->
-        <div class="flex items-center justify-end gap-3">
-            <button hlmBtn variant="ghost" routerLink="/login" class="hidden sm:inline-flex cursor-pointer text-sm font-medium">
-                Se connecter
-            </button>
-            <button hlmBtn routerLink="/register" class="cursor-pointer text-sm shadow-sm">
-                Créer votre boutique
-            </button>
-            <div class="flex items-center gap-1 border-l border-border pl-3">
-      <button (click)="toggleTheme()" aria-label="Toggle theme" class="flex items-center justify-center rounded-lg p-2 hover:bg-accent transition-colors cursor-pointer">
-        @if ((themeService.theme$ | async) === 'dark'){
-          <ng-icon name="lucideSun" size="22" />
-        } @else {
-          <ng-icon name="lucideMoon" size="22" />
-        }
-      </button>
-    </div>
-            
-            <!-- Mobile Menu Trigger Button (Placeholder for your mobile drawer/menu toggle) -->
-            <button class="md:hidden p-2 text-muted-foreground hover:text-foreground">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-            </button>
-        </div>
+				<!-- Services Dropdown Trigger & Content -->
+				<li hlmNavigationMenuItem>
+					<button hlmNavigationMenuTrigger align="center" class="text-sm font-medium">
+						Services
+					</button>
+					<hlm-navigation-menu-content *hlmNavigationMenuPortal>
+						<ul class="grid w-[400px] gap-2 p-3 md:w-[520px] md:grid-cols-2 lg:w-[600px]">
+							@for (component of _components; track $index) {
+								<li>
+									<a hlmNavigationMenuLink [routerLink]="component.href" class="group flex flex-col gap-1 rounded-xl p-3 hover:bg-accent/80 transition-colors">
+										<div class="text-sm font-semibold leading-none text-foreground group-hover:text-primary transition-colors">
+											{{ component.title }}
+										</div>
+										<div class="line-clamp-2 text-xs text-muted-foreground leading-relaxed">
+											{{ component.description }}
+										</div>
+									</a>
+								</li>
+							}
+						</ul>
+					</hlm-navigation-menu-content>
+				</li>
 
-    </section>
+				<!-- Tarification Link -->
+				<li hlmNavigationMenuItem>
+					<a hlmNavigationMenuLink routerLink="/tarification" class="text-sm font-medium transition-colors hover:text-primary">
+						Tarification
+					</a>
+				</li>
+
+				<!-- À propos Link -->
+				<li hlmNavigationMenuItem>
+					<a hlmNavigationMenuLink routerLink="/a-propos" class="text-sm font-medium transition-colors hover:text-primary">
+						À propos
+					</a>
+				</li>
+
+			</ul>
+		</nav>
+
+		<!-- 3. Right: Auth Buttons & Controls -->
+		<div class="flex items-center gap-2 sm:gap-3">
+			<!-- Login button (Ghost) -->
+			<button 
+				hlmBtn 
+				variant="ghost" 
+				routerLink="/login" 
+				class="hidden sm:inline-flex cursor-pointer text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+			>
+				Se connecter
+			</button>
+
+			<!-- Primary Action CTA -->
+			<button 
+				hlmBtn 
+				routerLink="/register" 
+				class="cursor-pointer text-sm font-medium shadow-xs transition-transform hover:scale-[1.02] active:scale-[0.98]"
+			>
+				Créer votre boutique
+			</button>
+
+			<!-- Subtle Divider -->
+			<div class="hidden h-5 w-px bg-border/70 sm:block"></div>
+
+			<!-- Dark / Light Theme Toggle -->
+			<button 
+				(click)="toggleTheme()" 
+				[attr.aria-label]="(themeService.theme$ | async) === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'" 
+				class="flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			>
+				@if ((themeService.theme$ | async) === 'dark') {
+					<ng-icon name="lucideSun" size="18" />
+				} @else {
+					<ng-icon name="lucideMoon" size="18" />
+				}
+			</button>
+
+			<!-- Mobile Menu Toggle Button -->
+			<button 
+				(click)="toggleMobileMenu()" 
+				aria-label="Menu de navigation"
+				class="md:hidden flex size-9 items-center justify-center rounded-lg border border-border/60 text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			>
+				@if (mobileMenuOpen) {
+					<ng-icon name="lucideX" size="18" />
+				} @else {
+					<ng-icon name="lucideMenu" size="18" />
+				}
+			</button>
+		</div>
+
+	</div>
+
+	<!-- Mobile Menu Navigation -->
+	@if (mobileMenuOpen) {
+		<div class="md:hidden border-t border-border/60 bg-background/98 backdrop-blur-md px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top-2 duration-200">
+			<div class="flex flex-col space-y-1 pb-4 border-b border-border/50">
+				<a 
+					routerLink="/documentation/introduction" 
+					(click)="closeMobileMenu()" 
+					class="flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+				>
+					Choisir Yetufy
+				</a>
+
+				<!-- Mobile Services Section -->
+				<div class="px-3 py-2">
+					<span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Services</span>
+					<div class="mt-2 space-y-1 pl-2 border-l border-border/60">
+						@for (component of _components; track $index) {
+							<a 
+								[routerLink]="component.href" 
+								(click)="closeMobileMenu()" 
+								class="block rounded-md px-2.5 py-1.5 text-sm text-foreground/80 hover:bg-accent hover:text-foreground transition-colors"
+							>
+								{{ component.title }}
+							</a>
+						}
+					</div>
+				</div>
+
+				<a 
+					routerLink="/tarification" 
+					(click)="closeMobileMenu()" 
+					class="flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+				>
+					Tarification
+				</a>
+				<a 
+					routerLink="/a-propos" 
+					(click)="closeMobileMenu()" 
+					class="flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+				>
+					À propos
+				</a>
+			</div>
+
+			<!-- Mobile Actions CTA -->
+			<div class="mt-4 flex flex-col gap-2.5">
+				<button 
+					hlmBtn 
+					variant="ghost" 
+					routerLink="/login" 
+					(click)="closeMobileMenu()" 
+					class="w-full justify-center text-sm font-medium"
+				>
+					Se connecter
+				</button>
+				<button 
+					hlmBtn 
+					routerLink="/register" 
+					(click)="closeMobileMenu()" 
+					class="w-full justify-center text-sm font-medium shadow-xs"
+				>
+					Créer votre boutique
+				</button>
+			</div>
+		</div>
+	}
 </header>

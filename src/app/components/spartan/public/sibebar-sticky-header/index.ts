@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
+import { RouterOutlet } from '@angular/router';
 import { AppSidebar } from './app-sibar';
 import { SiteHeader } from './site-header';
 
 @Component({
 	selector: 'spartan-sidebar-sticky-header',
-	imports: [HlmSidebarImports, SiteHeader, AppSidebar],
+	imports: [HlmSidebarImports, SiteHeader, AppSidebar, RouterOutlet],
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
@@ -15,13 +16,8 @@ import { SiteHeader } from './site-header';
 		<spartan-app-sidebar-sticky>
 			<spartan-site-header-sticky header />
 			<main hlmSidebarInset>
-				<div class="flex flex-1 flex-col gap-4 p-4">
-					<div class="grid auto-rows-min gap-4 md:grid-cols-3">
-						<div class="bg-muted/50 aspect-video rounded-xl"></div>
-						<div class="bg-muted/50 aspect-video rounded-xl"></div>
-						<div class="bg-muted/50 aspect-video rounded-xl"></div>
-					</div>
-					<div class="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min"></div>
+				<div class="min-w-0 flex-1 p-4 pt-16 md:p-6 md:pt-20">
+					<router-outlet />
 				</div>
 			</main>
 		</spartan-app-sidebar-sticky>

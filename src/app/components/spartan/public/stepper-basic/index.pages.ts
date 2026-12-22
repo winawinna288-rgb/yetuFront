@@ -36,7 +36,8 @@ import {
 } from '@ng-icons/lucide';
 import { SpartanStepperImports } from '../../stepper-lib.ts/lib';
 import { TenantService } from '../../../../core/services/tenants';
-import { AuthUsers } from '../../../../core/services/auth-User';
+import { AuthUsers } from '../../../../core/services/auth-Tenant';
+import { TenantContextService } from '../../../../core/services/tenant-context';
 import { Plan } from '../../../../core/models/plan';
 
 export interface CreatedShopSuccess {
@@ -119,7 +120,7 @@ export interface CreatedShopSuccess {
 							</div>
 							<div class="flex items-center justify-between gap-2">
 								<a
-									[href]="createdShop()?.tenant?.url || ('http://' + shopSlug() + '.yetufy.com')"
+									[href]="createdShop()?.tenant?.url || tenantContext.getTenantUrl(shopSlug())"
 									target="_blank"
 									class="text-sm sm:text-base font-semibold text-primary hover:underline flex items-center gap-1.5"
 								>
@@ -131,24 +132,14 @@ export interface CreatedShopSuccess {
 
 						<!-- Actions -->
 						<div class="flex flex-col sm:flex-row gap-3 pt-4 justify-center">
-							@if (createdShop()?.tenant?.admin_url) {
-								<a
-									[href]="createdShop()?.tenant?.admin_url"
-									class="inline-flex items-center justify-center h-10 px-6 rounded-md bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors shadow-xs"
-								>
-									<span>Accéder à l'espace vendeur</span>
-									<ng-icon name="lucideArrowRight" class="ml-2 text-sm" />
-								</a>
-							} @else {
-								<button
-									hlmBtn
-									(click)="goToDashboard()"
-									class="px-6 cursor-pointer"
-								>
-									<span>Accéder au tableau de bord</span>
-									<ng-icon name="lucideArrowRight" class="ml-2 text-sm" />
-								</button>
-							}
+							<button
+								hlmBtn
+								(click)="goToLogin()"
+								class="px-6 cursor-pointer font-semibold shadow-xs"
+							>
+								<span>Accéder à l'espace vendeur</span>
+								<ng-icon name="lucideArrowRight" class="ml-2 text-sm" />
+							</button>
 
 							<button
 								hlmBtn
@@ -853,6 +844,7 @@ export default class StepperBasicPage implements OnInit {
 	private tenantService = inject(TenantService);
 	private authUsers = inject(AuthUsers);
 	private router = inject(Router);
+	protected tenantContext = inject(TenantContextService);
 
 	// --- Étape 1 : Plans ---
 	protected plans = signal<Plan[]>([]);
@@ -1077,8 +1069,12 @@ export default class StepperBasicPage implements OnInit {
 		});
 	}
 
+	goToLogin(): void {
+		this.router.navigate(['/login']);
+	}
+
 	goToDashboard(): void {
-		this.router.navigate(['/admin']);
+		this.router.navigate(['/login']);
 	}
 
 	resetStepper(): void {

@@ -1,0 +1,109 @@
+<section class="space-y-6">
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <div><p class="text-xs font-semibold uppercase tracking-[.18em] text-muted-foreground">Administration tenant</p><h1 class="mt-2 text-3xl font-semibold">{{ title() }}</h1><p class="mt-2 text-sm text-muted-foreground">Consultez les données dans Angular et ouvrez les formulaires de création dans Filament.</p></div>
+    @if (filamentCreateUrl(); as createUrl) {
+      <a hlmBtn [href]="createUrl" target="_blank" rel="noopener noreferrer">Créer</a>
+    }
+  </header>
+
+  @if (error()) { <p role="alert" class="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">{{ error() }}</p> }
+  @if (success()) { <p role="status" class="rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm text-emerald-700">{{ success() }}</p> }
+
+  @if (formOpen()) {
+    <form class="grid gap-5 rounded-xl border bg-card p-5 md:grid-cols-2" (ngSubmit)="save()">
+      @for (field of fields(); track field.name) {
+        <label hlmLabel class="grid gap-2 text-sm font-medium">
+          {{ field.label }} @if (field.required) { <span class="text-destructive">*</span> }
+          @if (field.type === 'select' && field.options?.length) {
+            <div hlmSelect [value]="selectValue(field)" (valueChange)="setField(field, $event)"><button type="button" hlmSelectTrigger class="w-full"><hlm-select-value placeholder="Sélectionner" /></button><hlm-select-content *hlmSelectPortal>@for (option of field.options; track option) { <hlm-select-item [value]="option">{{ option }}</hlm-select-item> }</hlm-select-content></div>
+          } @else if (isBoolean(field)) {
+            <div hlmSelect [value]="form[field.name] ? 'true' : 'false'" (valueChange)="setField(field, $event)"><button type="button" hlmSelectTrigger class="w-full"><hlm-select-value /></button><hlm-select-content *hlmSelectPortal><hlm-select-item value="true">Oui</hlm-select-item><hlm-select-item value="false">Non</hlm-select-item></hlm-select-content></div>
+          } @else if (isLongText(field)) {
+            <textarea hlmTextarea [name]="field.name" [(ngModel)]="form[field.name]" rows="4" [required]="field.required" class="font-mono text-xs"></textarea>
+          } @else {
+            <input hlmInput [name]="field.name" [type]="inputType(field)" [(ngModel)]="form[field.name]" [required]="field.required" [step]="field.type === 'number' ? '0.01' : null" />
+          }
+        </label>
+      }
+      <div class="flex gap-3 md:col-span-2"><button hlmBtn type="submit" [disabled]="saving()">@if (saving()) { <hlm-spinner aria-label="Enregistrement en cours" /> }{{ saving() ? 'Enregistrement…' : 'Enregistrer' }}</button><button hlmBtn type="button" variant="outline" (click)="cancel()">Annuler</button></div>
+    </form>
+  }
+
+  @if (loading()) {
+    <div class="space-y-3 rounded-xl border p-4" role="status" [attr.aria-label]="'Chargement ' + title()">
+      <div class="grid grid-cols-5 gap-4 border-b pb-3">@for (column of [1, 2, 3, 4, 5]; track column) { <hlm-skeleton class="h-4 w-full" /> }</div>
+      @for (row of [1, 2, 3, 4, 5]; track row) { <div class="grid grid-cols-5 gap-4 py-2">@for (column of [1, 2, 3, 4, 5]; track column) { <hlm-skeleton class="h-5 w-full" /> }</div> }
+      <span class="sr-only">Chargement des données…</span>
+    </div>
+  } @else {
+    <section class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm" [attr.aria-label]="'Tableau ' + title()">
+      <div class="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center">
+        <label class="w-full sm:max-w-sm sm:flex-none">
+          <span class="sr-only">Rechercher dans {{ title() }}</span>
+          <input hlmInput type="search" class="w-full" [placeholder]="'Rechercher dans ' + title().toLowerCase() + '…'" [value]="searchTerm()" (input)="setSearchTerm($event)" />
+        </label>
+        <button hlmBtn variant="outline" type="button" [hlmDropdownMenuTrigger]="columnsMenu">Colonnes</button>
+        <ng-template #columnsMenu>
+          <hlm-dropdown-menu class="min-w-48 rounded-xl">
+            <hlm-dropdown-menu-label>Colonnes visibles</hlm-dropdown-menu-label>
+            <hlm-dropdown-menu-separator />
+            @for (field of fields(); track field.name) {
+              <button hlmDropdownMenuItem type="button" (click)="toggleColumn(field.name)"><span class="inline-flex size-4 items-center justify-center rounded border border-border text-xs">{{ isColumnVisible(field.name) ? '✓' : '' }}</span>{{ field.label }}</button>
+            }
+          </hlm-dropdown-menu>
+        </ng-template>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 text-xs text-muted-foreground">
+        <span>{{ totalRows() }} enregistrement(s)</span>
+        <span aria-live="polite">{{ selectedRowIds().size }} sélectionné(s)</span>
+      </div>
+      @if (!displayedRows().length) {
+        <p class="p-8 text-center text-sm text-muted-foreground">{{ totalRows() ? 'Aucun enregistrement ne correspond à cette recherche.' : 'Aucun enregistrement pour le moment.' }}</p>
+      } @else {
+        <div hlmTableContainer>
+          <table hlmTable class="min-w-[720px] text-left text-sm">
+            <thead hlmTHead class="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+              <tr hlmTr>
+                <th hlmTh class="w-12 px-4 py-3"><input type="checkbox" class="size-4 rounded border-border accent-primary" [checked]="allDisplayedRowsSelected()" [attr.aria-label]="'Sélectionner toutes les lignes de ' + title()" (change)="toggleDisplayedSelection()" /></th>
+                @for (field of fields(); track field.name) {
+                  @if (isColumnVisible(field.name)) {
+                    <th hlmTh class="px-3 py-3" [attr.aria-sort]="sortKey() === field.name ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'"><button type="button" class="inline-flex items-center gap-2 font-semibold hover:text-foreground" (click)="sortBy(field.name)">{{ field.label }}<span aria-hidden="true">{{ sortIndicator(field.name) }}</span></button></th>
+                  }
+                }
+                <th hlmTh class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody hlmTBody class="divide-y divide-border">
+              @for (row of displayedRows(); track row.id) {
+                <tr hlmTr class="transition-colors hover:bg-muted/30" [class.bg-muted/40]="isRowSelected(row.id)">
+                  <td hlmTd class="px-4 py-3"><input type="checkbox" class="size-4 rounded border-border accent-primary" [checked]="isRowSelected(row.id)" [attr.aria-label]="'Sélectionner la ligne ' + row.id" (change)="toggleRowSelection(row.id)" /></td>
+                  @for (field of fields(); track field.name) {
+                    @if (isColumnVisible(field.name)) { <td hlmTd class="max-w-64 truncate px-3 py-3">{{ display(row[field.name]) }}</td> }
+                  }
+                  <td hlmTd class="px-4 py-3 text-right"><div class="flex justify-end gap-2"><button hlmBtn variant="outline" size="sm" type="button" (click)="edit(row)">Modifier</button><button hlmBtn variant="destructive" size="sm" type="button" [hlmAlertDialogTriggerFor]="deleteDialog" (click)="askDelete(row)">Supprimer</button></div></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+    <nav class="flex flex-wrap items-center justify-end gap-3 text-sm" [attr.aria-label]="'Pagination ' + title()"><button hlmBtn variant="outline" type="button" (click)="changePage(page() - 1)" [disabled]="page() <= 1">Précédent</button><span>Page {{ page() }} / {{ lastPage() }}</span><button hlmBtn variant="outline" type="button" (click)="changePage(page() + 1)" [disabled]="page() >= lastPage()">Suivant</button></nav>
+  }
+
+  <hlm-alert-dialog #deleteDialog>
+    <ng-template hlmAlertDialogPortal>
+      <hlm-alert-dialog-content>
+        <hlm-alert-dialog-header>
+          <h2 hlmAlertDialogTitle>Supprimer cet enregistrement ?</h2>
+          <p hlmAlertDialogDescription>Cette action supprimera l’enregistrement de « {{ title() }} ».</p>
+        </hlm-alert-dialog-header>
+        <hlm-alert-dialog-footer>
+          <button hlmAlertDialogCancel [disabled]="deleting()">Annuler</button>
+          <button hlmAlertDialogAction variant="destructive" [disabled]="deleting()" (click)="confirmDelete(deleteDialog)">@if (deleting()) { <hlm-spinner aria-label="Suppression en cours" /> }{{ deleting() ? 'Suppression…' : 'Supprimer' }}</button>
+        </hlm-alert-dialog-footer>
+      </hlm-alert-dialog-content>
+    </ng-template>
+  </hlm-alert-dialog>
+</section>
+

@@ -1,1 +1,25 @@
-<p>setting-admin works!</p>
+<section class="mx-auto max-w-3xl space-y-5">
+  <header><h1 class="text-2xl font-semibold">Paramètres de la boutique</h1><p class="mt-1 text-sm text-muted-foreground">Consultez et modifiez les informations de votre tenant.</p></header>
+  @if (loading()) {
+    <div class="grid gap-4 rounded-lg border p-5 sm:grid-cols-2" role="status" aria-label="Chargement des paramètres">
+      @for (field of [1, 2, 3, 4, 5, 6, 7, 8]; track field) { <hlm-skeleton class="h-10 w-full" /> }
+      <span class="sr-only">Chargement des paramètres…</span>
+    </div>
+  }
+  @else {
+    @if (error()) { <p class="rounded-lg border border-destructive/40 p-3 text-sm text-destructive" role="alert">{{ error() }}</p> }
+    @if (message()) { <p class="rounded-lg border border-green-600/30 p-3 text-sm text-green-700">{{ message() }}</p> }
+    <form class="grid gap-4 rounded-lg border p-5 sm:grid-cols-2" (ngSubmit)="save()">
+      <label hlmLabel class="grid gap-1 text-sm">Nom de la boutique<input hlmInput name="raison_sociale" [(ngModel)]="form.raison_sociale" required /></label>
+      <label hlmLabel class="grid gap-1 text-sm">Email<input hlmInput type="email" name="email" [(ngModel)]="form.email" required /></label>
+      <label hlmLabel class="grid gap-1 text-sm">Téléphone<input hlmInput name="telephone" [(ngModel)]="form.telephone" /></label>
+      <label hlmLabel class="grid gap-1 text-sm">Description<textarea hlmTextarea name="description" [(ngModel)]="form.description" rows="3"></textarea></label>
+      <label hlmLabel class="grid gap-1 text-sm">Facebook<input hlmInput name="facebook_url" [(ngModel)]="form.facebook_url" /></label>
+      <label hlmLabel class="grid gap-1 text-sm">Instagram<input hlmInput name="instagram_url" [(ngModel)]="form.instagram_url" /></label>
+      <label hlmLabel class="grid gap-1 text-sm">Twitter / X<input hlmInput name="twitter_url" [(ngModel)]="form.twitter_url" /></label>
+      <label hlmLabel class="grid gap-1 text-sm">YouTube<input hlmInput name="youtube_url" [(ngModel)]="form.youtube_url" /></label>
+      <label hlmLabel class="grid gap-1 text-sm sm:col-span-2">TikTok<input hlmInput name="tiktok_url" [(ngModel)]="form.tiktok_url" /></label>
+      <div class="sm:col-span-2"><button hlmBtn type="submit" [disabled]="saving()">@if (saving()) { <hlm-spinner aria-label="Enregistrement en cours" /> }{{ saving() ? 'Enregistrement…' : 'Enregistrer les paramètres' }}</button></div>
+    </form>
+  }
+</section>

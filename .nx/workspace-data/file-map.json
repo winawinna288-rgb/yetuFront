@@ -1,0 +1,1809 @@
+{
+  "version": "6.0",
+  "nxVersion": "23.2.1",
+  "pathMappings": {
+    "@spartan-ng/helm/breadcrumb": [
+      "./libs/ui/breadcrumb/src/index.ts"
+    ],
+    "@spartan-ng/helm/utils": [
+      "./libs/ui/utils/src/index.ts"
+    ],
+    "@spartan-ng/helm/sidebar": [
+      "./libs/ui/sidebar/src/index.ts"
+    ],
+    "@spartan-ng/helm/button": [
+      "./libs/ui/button/src/index.ts"
+    ],
+    "@spartan-ng/helm/input": [
+      "./libs/ui/input/src/index.ts"
+    ],
+    "@spartan-ng/helm/separator": [
+      "./libs/ui/separator/src/index.ts"
+    ],
+    "@spartan-ng/helm/sheet": [
+      "./libs/ui/sheet/src/index.ts"
+    ],
+    "@spartan-ng/helm/skeleton": [
+      "./libs/ui/skeleton/src/index.ts"
+    ],
+    "@spartan-ng/helm/tooltip": [
+      "./libs/ui/tooltip/src/index.ts"
+    ],
+    "@spartan-ng/helm/collapsible": [
+      "./libs/ui/collapsible/src/index.ts"
+    ],
+    "@spartan-ng/helm/dropdown-menu": [
+      "./libs/ui/dropdown-menu/src/index.ts"
+    ],
+    "@spartan-ng/helm/field": [
+      "./libs/ui/field/src/index.ts"
+    ],
+    "@spartan-ng/helm/label": [
+      "./libs/ui/label/src/index.ts"
+    ],
+    "@spartan-ng/helm/input-group": [
+      "./libs/ui/input-group/src/index.ts"
+    ],
+    "@spartan-ng/helm/textarea": [
+      "./libs/ui/textarea/src/index.ts"
+    ],
+    "@spartan-ng/helm/avatar": [
+      "./libs/ui/avatar/src/index.ts"
+    ],
+    "@spartan-ng/helm/navigation-menu": [
+      "./libs/ui/navigation-menu/src/index.ts"
+    ],
+    "@spartan-ng/helm/typography": [
+      "./libs/ui/typography/src/index.ts"
+    ],
+    "@spartan-ng/helm/toggle": [
+      "./libs/ui/toggle/src/index.ts"
+    ],
+    "@spartan-ng/helm/resizable": [
+      "./libs/ui/resizable/src/index.ts"
+    ],
+    "@spartan-ng/helm/toggle-group": [
+      "./libs/ui/toggle-group/src/index.ts"
+    ],
+    "@spartan-ng/helm/carousel": [
+      "./libs/ui/carousel/src/index.ts"
+    ],
+    "@spartan-ng/helm/card": [
+      "./libs/ui/card/src/index.ts"
+    ],
+    "@spartan-ng/helm/button-group": [
+      "./libs/ui/button-group/src/index.ts"
+    ]
+  },
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "projectFileMap": {},
+    "nonProjectFiles": [
+      {
+        "file": ".agents/skills/angular-developer/SKILL.md",
+        "hash": "6706535176722602284"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/angular-animations.md",
+        "hash": "9026634674200334756"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/angular-aria.md",
+        "hash": "8158188062726979314"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/cli.md",
+        "hash": "12378963464783222615"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/component-harnesses.md",
+        "hash": "13929533427323121142"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/component-styling.md",
+        "hash": "3958641931967484197"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/components.md",
+        "hash": "7800177027121240530"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/creating-services.md",
+        "hash": "5908862429127783113"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/data-resolvers.md",
+        "hash": "3523487695970390432"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/deferrable-views.md",
+        "hash": "10018071064748205496"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/define-routes.md",
+        "hash": "18303870780308485288"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/defining-providers.md",
+        "hash": "7796015003900786208"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/di-fundamentals.md",
+        "hash": "16918082404498745269"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/e2e-testing.md",
+        "hash": "11972794489024290147"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/effects.md",
+        "hash": "1137095849198725836"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/environment-configuration.md",
+        "hash": "9675613107606878694"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/error-boundary.md",
+        "hash": "14526864995318465537"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/hierarchical-injectors.md",
+        "hash": "462858969357241806"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/host-elements.md",
+        "hash": "12594334712439712617"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/http-client.md",
+        "hash": "7145211371498155941"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/injection-context.md",
+        "hash": "7345699603200737533"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/inputs.md",
+        "hash": "15580573394062386852"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/linked-signal.md",
+        "hash": "12508995644389279427"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/loading-strategies.md",
+        "hash": "18400966847796215300"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/mcp.md",
+        "hash": "4722847223842809531"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/migrations.md",
+        "hash": "2572048140995727540"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/naming-conventions.md",
+        "hash": "581695212899266439"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/navigate-to-routes.md",
+        "hash": "442872665332340854"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/outputs.md",
+        "hash": "756039716242981311"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/pipes.md",
+        "hash": "7532604036728364842"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/queries-and-projection.md",
+        "hash": "4964085596431067659"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/reactive-forms.md",
+        "hash": "16954626623270198212"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/rendering-strategies.md",
+        "hash": "11771673538336523349"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/resource.md",
+        "hash": "15947701514818794111"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/route-animations.md",
+        "hash": "7644061054431661116"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/route-guards.md",
+        "hash": "3106015460148978265"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/router-lifecycle.md",
+        "hash": "15553890101996601272"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/router-testing.md",
+        "hash": "17954864227442561016"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/server-side-rendering.md",
+        "hash": "4124617159105813748"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/show-routes-with-outlets.md",
+        "hash": "16147709519959458011"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/signal-forms.md",
+        "hash": "17659437174449965173"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/signals-overview.md",
+        "hash": "1125751998440750138"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/tailwind-css.md",
+        "hash": "18407094710699204856"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/template-driven-forms.md",
+        "hash": "8522290522066919729"
+      },
+      {
+        "file": ".agents/skills/angular-developer/references/testing-fundamentals.md",
+        "hash": "11502358133185293938"
+      },
+      {
+        "file": ".agents/skills/spartan/SKILL.md",
+        "hash": "16674240549709237960"
+      },
+      {
+        "file": ".agents/skills/spartan/cli.md",
+        "hash": "15077732974528931225"
+      },
+      {
+        "file": ".agents/skills/spartan/customization.md",
+        "hash": "9353378902337834766"
+      },
+      {
+        "file": ".agents/skills/spartan/mcp.md",
+        "hash": "3800110446089738408"
+      },
+      {
+        "file": ".agents/skills/spartan/registry.md",
+        "hash": "14390967285332699075"
+      },
+      {
+        "file": ".agents/skills/spartan/rules/brain-vs-helm.md",
+        "hash": "1234323649417984504"
+      },
+      {
+        "file": ".agents/skills/spartan/rules/composition.md",
+        "hash": "7059153948683230462"
+      },
+      {
+        "file": ".agents/skills/spartan/rules/forms.md",
+        "hash": "1643547280885782822"
+      },
+      {
+        "file": ".agents/skills/spartan/rules/icons.md",
+        "hash": "7370482420831599765"
+      },
+      {
+        "file": ".agents/skills/spartan/rules/styling.md",
+        "hash": "3476849100366428745"
+      },
+      {
+        "file": ".editorconfig",
+        "hash": "8037249353422744134"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "5024476166486271931"
+      },
+      {
+        "file": ".postcssrc.json",
+        "hash": "12098411909725170385"
+      },
+      {
+        "file": ".prettierrc",
+        "hash": "7467919868826279542"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "11934160580685414355"
+      },
+      {
+        "file": ".vscode/launch.json",
+        "hash": "17406702432687230417"
+      },
+      {
+        "file": ".vscode/tasks.json",
+        "hash": "11080398893561185157"
+      },
+      {
+        "file": "README.md",
+        "hash": "12324858782090601600"
+      },
+      {
+        "file": "angular.json",
+        "hash": "3467477523941360885"
+      },
+      {
+        "file": "components.json",
+        "hash": "15506591986248560215"
+      },
+      {
+        "file": "libs/ui/avatar/src/index.ts",
+        "hash": "15395827435122636471"
+      },
+      {
+        "file": "libs/ui/avatar/src/lib/hlm-avatar-badge.ts",
+        "hash": "6003393989535525541"
+      },
+      {
+        "file": "libs/ui/avatar/src/lib/hlm-avatar-fallback.ts",
+        "hash": "2962065501754012398"
+      },
+      {
+        "file": "libs/ui/avatar/src/lib/hlm-avatar-group-count.ts",
+        "hash": "10655387246852137882"
+      },
+      {
+        "file": "libs/ui/avatar/src/lib/hlm-avatar-group.ts",
+        "hash": "10852439068779181143"
+      },
+      {
+        "file": "libs/ui/avatar/src/lib/hlm-avatar-image.ts",
+        "hash": "11985659254894655006"
+      },
+      {
+        "file": "libs/ui/avatar/src/lib/hlm-avatar.ts",
+        "hash": "481444355662411323"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/index.ts",
+        "hash": "10011502114664109562"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/lib/hlm-breadcrumb-ellipsis.ts",
+        "hash": "11274611564098777167"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/lib/hlm-breadcrumb-item.ts",
+        "hash": "6392242793426195110"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/lib/hlm-breadcrumb-link.ts",
+        "hash": "12701968355329934116"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/lib/hlm-breadcrumb-list.ts",
+        "hash": "2154111216368405251"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/lib/hlm-breadcrumb-page.ts",
+        "hash": "2286166014179818328"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/lib/hlm-breadcrumb-separator.ts",
+        "hash": "901449481227472839"
+      },
+      {
+        "file": "libs/ui/breadcrumb/src/lib/hlm-breadcrumb.ts",
+        "hash": "15530297186719925939"
+      },
+      {
+        "file": "libs/ui/button-group/src/index.ts",
+        "hash": "14597693172492209294"
+      },
+      {
+        "file": "libs/ui/button-group/src/lib/hlm-button-group-separator.ts",
+        "hash": "16461635649461929976"
+      },
+      {
+        "file": "libs/ui/button-group/src/lib/hlm-button-group-text.ts",
+        "hash": "16683847748717628944"
+      },
+      {
+        "file": "libs/ui/button-group/src/lib/hlm-button-group.ts",
+        "hash": "15656692239535526388"
+      },
+      {
+        "file": "libs/ui/button/src/index.ts",
+        "hash": "5168917203269790378"
+      },
+      {
+        "file": "libs/ui/button/src/lib/hlm-button.token.ts",
+        "hash": "12913095847118528801"
+      },
+      {
+        "file": "libs/ui/button/src/lib/hlm-button.ts",
+        "hash": "3277074895995963941"
+      },
+      {
+        "file": "libs/ui/card/src/index.ts",
+        "hash": "4802100430641801892"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card-action.ts",
+        "hash": "1349668912576127203"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card-content.ts",
+        "hash": "1316310012403547216"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card-description.ts",
+        "hash": "3476899060928045965"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card-footer.ts",
+        "hash": "4310305263801331090"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card-header.ts",
+        "hash": "4123913000216741476"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card-title.ts",
+        "hash": "10390789941580725151"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card.token.ts",
+        "hash": "7940876708771924237"
+      },
+      {
+        "file": "libs/ui/card/src/lib/hlm-card.ts",
+        "hash": "13148620991137570076"
+      },
+      {
+        "file": "libs/ui/carousel/src/index.ts",
+        "hash": "9854752194446870511"
+      },
+      {
+        "file": "libs/ui/carousel/src/lib/hlm-carousel-content.ts",
+        "hash": "7274960709597952715"
+      },
+      {
+        "file": "libs/ui/carousel/src/lib/hlm-carousel-item.ts",
+        "hash": "6981662521144396662"
+      },
+      {
+        "file": "libs/ui/carousel/src/lib/hlm-carousel-next.ts",
+        "hash": "3368674140216769728"
+      },
+      {
+        "file": "libs/ui/carousel/src/lib/hlm-carousel-previous.ts",
+        "hash": "12687102904729380260"
+      },
+      {
+        "file": "libs/ui/carousel/src/lib/hlm-carousel-slide-display.ts",
+        "hash": "16489118172996775183"
+      },
+      {
+        "file": "libs/ui/carousel/src/lib/hlm-carousel.ts",
+        "hash": "12765119466391904273"
+      },
+      {
+        "file": "libs/ui/collapsible/src/index.ts",
+        "hash": "5943399888598132358"
+      },
+      {
+        "file": "libs/ui/collapsible/src/lib/hlm-collapsible-content.ts",
+        "hash": "8227680316793082150"
+      },
+      {
+        "file": "libs/ui/collapsible/src/lib/hlm-collapsible-trigger.ts",
+        "hash": "566158219607143863"
+      },
+      {
+        "file": "libs/ui/collapsible/src/lib/hlm-collapsible.ts",
+        "hash": "318463687170378558"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/index.ts",
+        "hash": "11548856898106980627"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox-indicator.ts",
+        "hash": "926273057149113858"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-checkbox.ts",
+        "hash": "12007442839591223695"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-focus-on-hover.ts",
+        "hash": "5053396233237778223"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-group.ts",
+        "hash": "3394366750252030438"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-item-sub-indicator.ts",
+        "hash": "15086844922087969744"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-item.ts",
+        "hash": "14994304060916000014"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-label.ts",
+        "hash": "2457358389588962882"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-radio-indicator.ts",
+        "hash": "7314375495550231282"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-radio.ts",
+        "hash": "1863578925117353775"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-separator.ts",
+        "hash": "5300551162832693085"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-shortcut.ts",
+        "hash": "15471577214430664409"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-sub-trigger.ts",
+        "hash": "17874480414612108574"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-sub.ts",
+        "hash": "10049478845088045192"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-token.ts",
+        "hash": "13332180210216070982"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu-trigger.ts",
+        "hash": "7642406347717569961"
+      },
+      {
+        "file": "libs/ui/dropdown-menu/src/lib/hlm-dropdown-menu.ts",
+        "hash": "2137441472360368462"
+      },
+      {
+        "file": "libs/ui/field/src/index.ts",
+        "hash": "1337299150300478801"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-content.ts",
+        "hash": "100208407766747936"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-description.ts",
+        "hash": "5419695040482184004"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-error.ts",
+        "hash": "2738729884192327284"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-group.ts",
+        "hash": "2886390024966905767"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-label.ts",
+        "hash": "4206420447145328934"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-legend.ts",
+        "hash": "6294441481159110946"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-separator.ts",
+        "hash": "1151692978045525803"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-set.ts",
+        "hash": "3100423508668109781"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field-title.ts",
+        "hash": "2587689125452157820"
+      },
+      {
+        "file": "libs/ui/field/src/lib/hlm-field.ts",
+        "hash": "4999439055414667993"
+      },
+      {
+        "file": "libs/ui/input-group/src/index.ts",
+        "hash": "6748720375516323879"
+      },
+      {
+        "file": "libs/ui/input-group/src/lib/hlm-input-group-addon.ts",
+        "hash": "2634674542405982508"
+      },
+      {
+        "file": "libs/ui/input-group/src/lib/hlm-input-group-button.ts",
+        "hash": "5197746209593926601"
+      },
+      {
+        "file": "libs/ui/input-group/src/lib/hlm-input-group-input.ts",
+        "hash": "14870980054441941236"
+      },
+      {
+        "file": "libs/ui/input-group/src/lib/hlm-input-group-text.ts",
+        "hash": "7767085344051658846"
+      },
+      {
+        "file": "libs/ui/input-group/src/lib/hlm-input-group-textarea.ts",
+        "hash": "13984478544518040976"
+      },
+      {
+        "file": "libs/ui/input-group/src/lib/hlm-input-group.ts",
+        "hash": "8492368879843281769"
+      },
+      {
+        "file": "libs/ui/input/src/index.ts",
+        "hash": "7356458584027653927"
+      },
+      {
+        "file": "libs/ui/input/src/lib/hlm-input.ts",
+        "hash": "6315594689760313444"
+      },
+      {
+        "file": "libs/ui/label/src/index.ts",
+        "hash": "15789376508885056890"
+      },
+      {
+        "file": "libs/ui/label/src/lib/hlm-label.ts",
+        "hash": "494481167473422745"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/index.ts",
+        "hash": "15321636799431618233"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/lib/hlm-navigation-menu-content.ts",
+        "hash": "473802789330023931"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/lib/hlm-navigation-menu-item.ts",
+        "hash": "7911264903753195843"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/lib/hlm-navigation-menu-link.ts",
+        "hash": "13467627257187558543"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/lib/hlm-navigation-menu-list.ts",
+        "hash": "10952921907945119355"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/lib/hlm-navigation-menu-portal.ts",
+        "hash": "4080049661475916102"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/lib/hlm-navigation-menu-trigger.ts",
+        "hash": "3070953770525917773"
+      },
+      {
+        "file": "libs/ui/navigation-menu/src/lib/hlm-navigation-menu.ts",
+        "hash": "1109277608783527686"
+      },
+      {
+        "file": "libs/ui/resizable/src/index.ts",
+        "hash": "1894242888272671132"
+      },
+      {
+        "file": "libs/ui/resizable/src/lib/hlm-resizable-group.ts",
+        "hash": "12563322831193764902"
+      },
+      {
+        "file": "libs/ui/resizable/src/lib/hlm-resizable-handle.ts",
+        "hash": "11717344097289638376"
+      },
+      {
+        "file": "libs/ui/resizable/src/lib/hlm-resizable-panel.ts",
+        "hash": "17463292984490018102"
+      },
+      {
+        "file": "libs/ui/separator/src/index.ts",
+        "hash": "5012659381478231670"
+      },
+      {
+        "file": "libs/ui/separator/src/lib/hlm-separator.ts",
+        "hash": "9686954093733290003"
+      },
+      {
+        "file": "libs/ui/sheet/src/index.ts",
+        "hash": "3535736464331873998"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-close.ts",
+        "hash": "7415514392126527852"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-content.ts",
+        "hash": "14743733926299010733"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-description.ts",
+        "hash": "5944285909638464316"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-footer.ts",
+        "hash": "997962358948031629"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-header.ts",
+        "hash": "5597112806257077854"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-overlay.ts",
+        "hash": "9102161209553566240"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-portal.ts",
+        "hash": "5817859247735975157"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-title.ts",
+        "hash": "16782536855503373232"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet-trigger.ts",
+        "hash": "2011747205472615331"
+      },
+      {
+        "file": "libs/ui/sheet/src/lib/hlm-sheet.ts",
+        "hash": "177942724023116780"
+      },
+      {
+        "file": "libs/ui/sidebar/src/index.ts",
+        "hash": "3404583857214903082"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-content.ts",
+        "hash": "6904118304150250504"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-footer.ts",
+        "hash": "17567576211630806630"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-group-action.ts",
+        "hash": "5027848239363205921"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-group-content.ts",
+        "hash": "9412183856810085258"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-group-label.ts",
+        "hash": "15648422677034321437"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-group.ts",
+        "hash": "1501770236886607030"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-header.ts",
+        "hash": "4326238613302288799"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-input.ts",
+        "hash": "3560270527371580255"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-inset.ts",
+        "hash": "1382789664362378659"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-action.ts",
+        "hash": "12856225323665967316"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-badge.ts",
+        "hash": "11645991232711704077"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-button.ts",
+        "hash": "11618951682608861163"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-item.ts",
+        "hash": "16345123756307949264"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-skeleton.ts",
+        "hash": "12942057880111747175"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-sub-button.ts",
+        "hash": "14028549590481594082"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-sub-item.ts",
+        "hash": "9968528114236764000"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu-sub.ts",
+        "hash": "2401567774971624371"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-menu.ts",
+        "hash": "15660188865838865754"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-rail.ts",
+        "hash": "6955552356845163331"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-separator.ts",
+        "hash": "8989793849525308758"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-trigger.ts",
+        "hash": "1049958741904675224"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar-wrapper.ts",
+        "hash": "8580981814479258675"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar.service.ts",
+        "hash": "13865187685132800309"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar.token.ts",
+        "hash": "16747619312384627524"
+      },
+      {
+        "file": "libs/ui/sidebar/src/lib/hlm-sidebar.ts",
+        "hash": "2622603270506828963"
+      },
+      {
+        "file": "libs/ui/skeleton/src/index.ts",
+        "hash": "6668817637837984675"
+      },
+      {
+        "file": "libs/ui/skeleton/src/lib/hlm-skeleton.ts",
+        "hash": "12634627350358243507"
+      },
+      {
+        "file": "libs/ui/textarea/src/index.ts",
+        "hash": "18246224225285192967"
+      },
+      {
+        "file": "libs/ui/textarea/src/lib/hlm-textarea.ts",
+        "hash": "11032148654966788594"
+      },
+      {
+        "file": "libs/ui/toggle-group/src/index.ts",
+        "hash": "2585694730821790827"
+      },
+      {
+        "file": "libs/ui/toggle-group/src/lib/hlm-toggle-group-item.ts",
+        "hash": "16980588610035921951"
+      },
+      {
+        "file": "libs/ui/toggle-group/src/lib/hlm-toggle-group.token.ts",
+        "hash": "16660982271759563207"
+      },
+      {
+        "file": "libs/ui/toggle-group/src/lib/hlm-toggle-group.ts",
+        "hash": "8117442781344430644"
+      },
+      {
+        "file": "libs/ui/toggle/src/index.ts",
+        "hash": "16932517275701891617"
+      },
+      {
+        "file": "libs/ui/toggle/src/lib/hlm-toggle.ts",
+        "hash": "14866876817704578571"
+      },
+      {
+        "file": "libs/ui/tooltip/src/index.ts",
+        "hash": "5321506332116556735"
+      },
+      {
+        "file": "libs/ui/tooltip/src/lib/hlm-tooltip.ts",
+        "hash": "3272250155157800088"
+      },
+      {
+        "file": "libs/ui/typography/src/index.ts",
+        "hash": "6237983002372037310"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-blockquote.ts",
+        "hash": "7568549691760908178"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-code.ts",
+        "hash": "12634343018523349964"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-h1.ts",
+        "hash": "8008908379507733620"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-h2.ts",
+        "hash": "7866107717776101229"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-h3.ts",
+        "hash": "2435914257386732685"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-h4.ts",
+        "hash": "14029021134464592664"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-large.ts",
+        "hash": "10128013910138640168"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-lead.ts",
+        "hash": "5639876091941248416"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-muted.ts",
+        "hash": "17694039757659915507"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-p.ts",
+        "hash": "5527428991098880389"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-small.ts",
+        "hash": "16875531985498451007"
+      },
+      {
+        "file": "libs/ui/typography/src/lib/hlm-ul.ts",
+        "hash": "10197020652472579492"
+      },
+      {
+        "file": "libs/ui/utils/src/index.ts",
+        "hash": "12007391678651720588"
+      },
+      {
+        "file": "libs/ui/utils/src/lib/hlm.ts",
+        "hash": "3943643842782176706"
+      },
+      {
+        "file": "libs/ui/utils/src/lib/provide-spartan-hlm.ts",
+        "hash": "14818235350575591323"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "9528471409953391715"
+      },
+      {
+        "file": "package.json",
+        "hash": "2672037777232136295"
+      },
+      {
+        "file": "public/favicon.ico",
+        "hash": "3988961587069885523"
+      },
+      {
+        "file": "skills-lock.json",
+        "hash": "8299793223813906374"
+      },
+      {
+        "file": "src/app/app.config.ts",
+        "hash": "8515845272361969816"
+      },
+      {
+        "file": "src/app/app.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/app.html",
+        "hash": "17385897758380840601"
+      },
+      {
+        "file": "src/app/app.routes.ts",
+        "hash": "16568166177688208424"
+      },
+      {
+        "file": "src/app/app.spec.ts",
+        "hash": "3601058191380129069"
+      },
+      {
+        "file": "src/app/app.ts",
+        "hash": "14778821877363635819"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/adresse/adresse.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/adresse/adresse.html",
+        "hash": "4842504802656457993"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/adresse/adresse.spec.ts",
+        "hash": "4904214868782786597"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/adresse/adresse.ts",
+        "hash": "11243894860118788692"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/order/order.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/order/order.html",
+        "hash": "3087251668507320561"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/order/order.spec.ts",
+        "hash": "9392212252503847811"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/order/order.ts",
+        "hash": "13839398993870931310"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/refund/refund.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/refund/refund.html",
+        "hash": "17743576316704686632"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/refund/refund.spec.ts",
+        "hash": "2112872789012327689"
+      },
+      {
+        "file": "src/app/components/Admin-acheteur/refund/refund.ts",
+        "hash": "6021527291435255582"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/analytics-admin/analytics-admin.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/analytics-admin/analytics-admin.html",
+        "hash": "11464968741841004191"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/analytics-admin/analytics-admin.spec.ts",
+        "hash": "8190015977880212966"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/analytics-admin/analytics-admin.ts",
+        "hash": "13323222525825915431"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/categories-admin/categories-admin.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/categories-admin/categories-admin.html",
+        "hash": "9809650584842778224"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/categories-admin/categories-admin.spec.ts",
+        "hash": "8885256837215575340"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/categories-admin/categories-admin.ts",
+        "hash": "9115671776125297693"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/customers-admin/customers-admin.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/customers-admin/customers-admin.html",
+        "hash": "10710139666161609730"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/customers-admin/customers-admin.spec.ts",
+        "hash": "17579081120524060511"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/customers-admin/customers-admin.ts",
+        "hash": "295862428275217194"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/order-admin/order-admin.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/order-admin/order-admin.html",
+        "hash": "8311728091335131745"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/order-admin/order-admin.spec.ts",
+        "hash": "9301861154971502158"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/order-admin/order-admin.ts",
+        "hash": "5190724842002311821"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/product-admin/product-admin.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/product-admin/product-admin.html",
+        "hash": "6713039393160235640"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/product-admin/product-admin.spec.ts",
+        "hash": "5398475676866104357"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/product-admin/product-admin.ts",
+        "hash": "8850540299430501966"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/setting-admin/setting-admin.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/setting-admin/setting-admin.html",
+        "hash": "2671937190640748688"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/setting-admin/setting-admin.spec.ts",
+        "hash": "17361623118642574849"
+      },
+      {
+        "file": "src/app/components/Admin-tenant/setting-admin/setting-admin.ts",
+        "hash": "8105442457875324847"
+      },
+      {
+        "file": "src/app/components/Public/banniere/banniere.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Public/banniere/banniere.html",
+        "hash": "17888279845459084781"
+      },
+      {
+        "file": "src/app/components/Public/banniere/banniere.spec.ts",
+        "hash": "14862433543852205634"
+      },
+      {
+        "file": "src/app/components/Public/banniere/banniere.ts",
+        "hash": "6530513993301275736"
+      },
+      {
+        "file": "src/app/components/Public/navbar/navbar.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Public/navbar/navbar.html",
+        "hash": "14983838600087538757"
+      },
+      {
+        "file": "src/app/components/Public/navbar/navbar.spec.ts",
+        "hash": "10375091543529991738"
+      },
+      {
+        "file": "src/app/components/Public/navbar/navbar.ts",
+        "hash": "3169587807869517780"
+      },
+      {
+        "file": "src/app/components/Public/store-chose/store-chose.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/Public/store-chose/store-chose.html",
+        "hash": "16456732430841865996"
+      },
+      {
+        "file": "src/app/components/Public/store-chose/store-chose.spec.ts",
+        "hash": "7282166379150729718"
+      },
+      {
+        "file": "src/app/components/Public/store-chose/store-chose.ts",
+        "hash": "16235533168431830366"
+      },
+      {
+        "file": "src/app/components/public-tenant/bannier-tenant/bannier-tenant.css",
+        "hash": "10380560801229281975"
+      },
+      {
+        "file": "src/app/components/public-tenant/bannier-tenant/bannier-tenant.html",
+        "hash": "5709505162304773609"
+      },
+      {
+        "file": "src/app/components/public-tenant/bannier-tenant/bannier-tenant.spec.ts",
+        "hash": "4734835506367083108"
+      },
+      {
+        "file": "src/app/components/public-tenant/bannier-tenant/bannier-tenant.ts",
+        "hash": "16403930013195407865"
+      },
+      {
+        "file": "src/app/components/public-tenant/bar-categories/bar-categories.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/bar-categories/bar-categories.html",
+        "hash": "13675681160678568002"
+      },
+      {
+        "file": "src/app/components/public-tenant/bar-categories/bar-categories.spec.ts",
+        "hash": "17053909105900940314"
+      },
+      {
+        "file": "src/app/components/public-tenant/bar-categories/bar-categories.ts",
+        "hash": "8501704385622681257"
+      },
+      {
+        "file": "src/app/components/public-tenant/categories-tenant/categories-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/categories-tenant/categories-tenant.html",
+        "hash": "16508896948978143132"
+      },
+      {
+        "file": "src/app/components/public-tenant/categories-tenant/categories-tenant.spec.ts",
+        "hash": "13009059486699949987"
+      },
+      {
+        "file": "src/app/components/public-tenant/categories-tenant/categories-tenant.ts",
+        "hash": "16726940765614181532"
+      },
+      {
+        "file": "src/app/components/public-tenant/footer-tenant/footer-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/footer-tenant/footer-tenant.html",
+        "hash": "4575150225721710914"
+      },
+      {
+        "file": "src/app/components/public-tenant/footer-tenant/footer-tenant.spec.ts",
+        "hash": "5530411404750278082"
+      },
+      {
+        "file": "src/app/components/public-tenant/footer-tenant/footer-tenant.ts",
+        "hash": "10002217265585005928"
+      },
+      {
+        "file": "src/app/components/public-tenant/home-page/home-page.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/home-page/home-page.html",
+        "hash": "17828956224706898813"
+      },
+      {
+        "file": "src/app/components/public-tenant/home-page/home-page.spec.ts",
+        "hash": "1534445573989329164"
+      },
+      {
+        "file": "src/app/components/public-tenant/home-page/home-page.ts",
+        "hash": "16516429042554709793"
+      },
+      {
+        "file": "src/app/components/public-tenant/login-acheteur/login-acheteur.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/login-acheteur/login-acheteur.html",
+        "hash": "8445944170000250657"
+      },
+      {
+        "file": "src/app/components/public-tenant/login-acheteur/login-acheteur.spec.ts",
+        "hash": "16739746750876471357"
+      },
+      {
+        "file": "src/app/components/public-tenant/login-acheteur/login-acheteur.ts",
+        "hash": "10918413583994764063"
+      },
+      {
+        "file": "src/app/components/public-tenant/models/product.ts",
+        "hash": "2177481016131255990"
+      },
+      {
+        "file": "src/app/components/public-tenant/navabar-tenant/navabar-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/navabar-tenant/navabar-tenant.html",
+        "hash": "5683822480268811938"
+      },
+      {
+        "file": "src/app/components/public-tenant/navabar-tenant/navabar-tenant.spec.ts",
+        "hash": "10962399838508634647"
+      },
+      {
+        "file": "src/app/components/public-tenant/navabar-tenant/navabar-tenant.ts",
+        "hash": "6924355588363512832"
+      },
+      {
+        "file": "src/app/components/public-tenant/orders-tenant/orders-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/orders-tenant/orders-tenant.html",
+        "hash": "3399202715924827288"
+      },
+      {
+        "file": "src/app/components/public-tenant/orders-tenant/orders-tenant.spec.ts",
+        "hash": "7850266497086518771"
+      },
+      {
+        "file": "src/app/components/public-tenant/orders-tenant/orders-tenant.ts",
+        "hash": "15790017835269553182"
+      },
+      {
+        "file": "src/app/components/public-tenant/panier-tenant/panier-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/panier-tenant/panier-tenant.html",
+        "hash": "10630822008869524794"
+      },
+      {
+        "file": "src/app/components/public-tenant/panier-tenant/panier-tenant.spec.ts",
+        "hash": "6039963098874379"
+      },
+      {
+        "file": "src/app/components/public-tenant/panier-tenant/panier-tenant.ts",
+        "hash": "4916942661455674236"
+      },
+      {
+        "file": "src/app/components/public-tenant/produit-tenant/produit-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/produit-tenant/produit-tenant.html",
+        "hash": "9819707037079590556"
+      },
+      {
+        "file": "src/app/components/public-tenant/produit-tenant/produit-tenant.spec.ts",
+        "hash": "16489113311218744573"
+      },
+      {
+        "file": "src/app/components/public-tenant/produit-tenant/produit-tenant.ts",
+        "hash": "7240879769665346548"
+      },
+      {
+        "file": "src/app/components/public-tenant/register-acheteur/register-acheteur.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/components/public-tenant/register-acheteur/register-acheteur.html",
+        "hash": "12810795962618927725"
+      },
+      {
+        "file": "src/app/components/public-tenant/register-acheteur/register-acheteur.spec.ts",
+        "hash": "439487598848897396"
+      },
+      {
+        "file": "src/app/components/public-tenant/register-acheteur/register-acheteur.ts",
+        "hash": "570433613041479654"
+      },
+      {
+        "file": "src/app/components/public-tenant/service/product.ts",
+        "hash": "17852960606848171084"
+      },
+      {
+        "file": "src/app/components/spartan/carrousel-tenant.ts",
+        "hash": "16147254579099084128"
+      },
+      {
+        "file": "src/app/components/spartan/inputProduct.ts",
+        "hash": "450989356156259779"
+      },
+      {
+        "file": "src/app/components/spartan/loginbutton.ts",
+        "hash": "14044257723236390522"
+      },
+      {
+        "file": "src/app/components/spartan/public/carrousel.ts",
+        "hash": "17351457264600092025"
+      },
+      {
+        "file": "src/app/components/spartan/public/login-two-pages/index.pages.ts",
+        "hash": "3135200702159576173"
+      },
+      {
+        "file": "src/app/components/spartan/public/login-two-pages/login.form.ts",
+        "hash": "11835679844047589586"
+      },
+      {
+        "file": "src/app/components/spartan/public/sibebar-sticky-header/app-sibar.ts",
+        "hash": "12714752662973165017"
+      },
+      {
+        "file": "src/app/components/spartan/public/sibebar-sticky-header/index.ts",
+        "hash": "15457278814665921574"
+      },
+      {
+        "file": "src/app/components/spartan/public/sibebar-sticky-header/site-header.ts",
+        "hash": "15087111762772112377"
+      },
+      {
+        "file": "src/app/components/spartan/public/sign-up-two-column/index.page.ts",
+        "hash": "13627974124449604020"
+      },
+      {
+        "file": "src/app/components/spartan/public/sign-up-two-column/signup-from.ts",
+        "hash": "18278888661306164113"
+      },
+      {
+        "file": "src/app/components/spartan/public/stepper-basic/index.pages.ts",
+        "hash": "11238188441532014457"
+      },
+      {
+        "file": "src/app/components/spartan/shared/blocs/block-link.ts",
+        "hash": "16342326585576028518"
+      },
+      {
+        "file": "src/app/components/spartan/shared/blocs/block-preview.ts",
+        "hash": "1907541648499813388"
+      },
+      {
+        "file": "src/app/components/spartan/shared/blocs/block-viewer.ts",
+        "hash": "18279997739163260734"
+      },
+      {
+        "file": "src/app/components/spartan/shared/blocs/open-in-button.ts",
+        "hash": "9510831364246408435"
+      },
+      {
+        "file": "src/app/components/spartan/shared/data.ts",
+        "hash": "9067586995738251259"
+      },
+      {
+        "file": "src/app/components/spartan/shared/meta/meta.utils.ts",
+        "hash": "14769527026741702806"
+      },
+      {
+        "file": "src/app/components/spartan/shared/nav-main.ts",
+        "hash": "9535841755390400094"
+      },
+      {
+        "file": "src/app/components/spartan/shared/nav-project.ts",
+        "hash": "3067274342816814252"
+      },
+      {
+        "file": "src/app/components/spartan/shared/nav-secondary.ts",
+        "hash": "4161320101368066908"
+      },
+      {
+        "file": "src/app/components/spartan/shared/nav-user.ts",
+        "hash": "7418406610365492602"
+      },
+      {
+        "file": "src/app/components/spartan/shared/navbar.ts",
+        "hash": "9997417171792454813"
+      },
+      {
+        "file": "src/app/components/spartan/shared/themes.ts",
+        "hash": "10186423076867840900"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/index.ts",
+        "hash": "15856874214809014986"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/spartan-step-button-next.ts",
+        "hash": "11408879192156313971"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/spartan-step-button-previous.ts",
+        "hash": "2339867707699403944"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/spartan-step-content.ts",
+        "hash": "8077567486946651970"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/spartan-step-header.ts",
+        "hash": "15282150288535167876"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/spartan-step-label.ts",
+        "hash": "10797759108928084086"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/spartan-step.ts",
+        "hash": "17618510470702786246"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/spartan-stepper.ts",
+        "hash": "5348188612059838935"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/lib/stepper-token.ts",
+        "hash": "7526867232327223563"
+      },
+      {
+        "file": "src/app/components/spartan/stepper-lib.ts/stepper.pages.ts",
+        "hash": "1917419042638081989"
+      },
+      {
+        "file": "src/app/core/guards/auth.guard.ts",
+        "hash": "6805252968024171846"
+      },
+      {
+        "file": "src/app/core/guards/subdomain.guard.ts",
+        "hash": "17094329604762968344"
+      },
+      {
+        "file": "src/app/core/interceptors/auth.interceptor.ts",
+        "hash": "14292422770254731566"
+      },
+      {
+        "file": "src/app/core/interceptors/tenant.interceptor.ts",
+        "hash": "1527774715172581031"
+      },
+      {
+        "file": "src/app/core/models/auth.ts",
+        "hash": "17706048814399842591"
+      },
+      {
+        "file": "src/app/core/models/plan.ts",
+        "hash": "6941740327943033702"
+      },
+      {
+        "file": "src/app/core/models/store.ts",
+        "hash": "66535366226414753"
+      },
+      {
+        "file": "src/app/core/models/tenant.ts",
+        "hash": "3717370583729663835"
+      },
+      {
+        "file": "src/app/core/models/user.ts",
+        "hash": "14998621562218926596"
+      },
+      {
+        "file": "src/app/core/services/auth-User.ts",
+        "hash": "14757036797005516101"
+      },
+      {
+        "file": "src/app/core/services/tenant-context.ts",
+        "hash": "18148393354784078149"
+      },
+      {
+        "file": "src/app/core/services/tenants.ts",
+        "hash": "7605405586518780516"
+      },
+      {
+        "file": "src/app/layout/Admin-tenant/admin/admin.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/layout/Admin-tenant/admin/admin.html",
+        "hash": "14446758550354766626"
+      },
+      {
+        "file": "src/app/layout/Admin-tenant/admin/admin.spec.ts",
+        "hash": "3775282261512628261"
+      },
+      {
+        "file": "src/app/layout/Admin-tenant/admin/admin.ts",
+        "hash": "3252491209539236663"
+      },
+      {
+        "file": "src/app/layout/admin-acheteur/admin-acheteur.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/layout/admin-acheteur/admin-acheteur.html",
+        "hash": "5894435243435199987"
+      },
+      {
+        "file": "src/app/layout/admin-acheteur/admin-acheteur.spec.ts",
+        "hash": "6458556042811888961"
+      },
+      {
+        "file": "src/app/layout/admin-acheteur/admin-acheteur.ts",
+        "hash": "13269657070804597599"
+      },
+      {
+        "file": "src/app/layout/public-tenant/publictenant/publictenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/layout/public-tenant/publictenant/publictenant.html",
+        "hash": "18169386480725806456"
+      },
+      {
+        "file": "src/app/layout/public-tenant/publictenant/publictenant.spec.ts",
+        "hash": "16206979112007708604"
+      },
+      {
+        "file": "src/app/layout/public-tenant/publictenant/publictenant.ts",
+        "hash": "14407196508115867647"
+      },
+      {
+        "file": "src/app/layout/public/public/public.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/layout/public/public/public.html",
+        "hash": "10268979345712785199"
+      },
+      {
+        "file": "src/app/layout/public/public/public.spec.ts",
+        "hash": "11637174871908416534"
+      },
+      {
+        "file": "src/app/layout/public/public/public.ts",
+        "hash": "8259863764092422139"
+      },
+      {
+        "file": "src/app/pages/public-tenant/home-tenant/home-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public-tenant/home-tenant/home-tenant.html",
+        "hash": "15036214574332298676"
+      },
+      {
+        "file": "src/app/pages/public-tenant/home-tenant/home-tenant.spec.ts",
+        "hash": "15610131119838435410"
+      },
+      {
+        "file": "src/app/pages/public-tenant/home-tenant/home-tenant.ts",
+        "hash": "11474735480210279242"
+      },
+      {
+        "file": "src/app/pages/public-tenant/login/login.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public-tenant/login/login.html",
+        "hash": "8450326669147482266"
+      },
+      {
+        "file": "src/app/pages/public-tenant/login/login.spec.ts",
+        "hash": "15703748897357682392"
+      },
+      {
+        "file": "src/app/pages/public-tenant/login/login.ts",
+        "hash": "2102266283870042191"
+      },
+      {
+        "file": "src/app/pages/public-tenant/register/register.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public-tenant/register/register.html",
+        "hash": "15461037395588619933"
+      },
+      {
+        "file": "src/app/pages/public-tenant/register/register.spec.ts",
+        "hash": "15115172955871898742"
+      },
+      {
+        "file": "src/app/pages/public-tenant/register/register.ts",
+        "hash": "18039662855378445576"
+      },
+      {
+        "file": "src/app/pages/public/home-page/home-page.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public/home-page/home-page.html",
+        "hash": "2491167683199663116"
+      },
+      {
+        "file": "src/app/pages/public/home-page/home-page.spec.ts",
+        "hash": "1534445573989329164"
+      },
+      {
+        "file": "src/app/pages/public/home-page/home-page.ts",
+        "hash": "10909882266242877825"
+      },
+      {
+        "file": "src/app/pages/public/login/login.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public/login/login.html",
+        "hash": "8445944170000250657"
+      },
+      {
+        "file": "src/app/pages/public/login/login.spec.ts",
+        "hash": "8719051769737715623"
+      },
+      {
+        "file": "src/app/pages/public/login/login.ts",
+        "hash": "11366047709866042624"
+      },
+      {
+        "file": "src/app/pages/public/register/register.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public/register/register.html",
+        "hash": "1467129868790312415"
+      },
+      {
+        "file": "src/app/pages/public/register/register.spec.ts",
+        "hash": "5639556040224304994"
+      },
+      {
+        "file": "src/app/pages/public/register/register.ts",
+        "hash": "14302639120091864072"
+      },
+      {
+        "file": "src/app/pages/public/stepper-tenant/stepper-tenant.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public/stepper-tenant/stepper-tenant.html",
+        "hash": "5161056076400024440"
+      },
+      {
+        "file": "src/app/pages/public/stepper-tenant/stepper-tenant.spec.ts",
+        "hash": "13661750314210120660"
+      },
+      {
+        "file": "src/app/pages/public/stepper-tenant/stepper-tenant.ts",
+        "hash": "11997123055947628160"
+      },
+      {
+        "file": "src/app/pages/public/store-choices/store-choices.css",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/pages/public/store-choices/store-choices.html",
+        "hash": "15890805556514661856"
+      },
+      {
+        "file": "src/app/pages/public/store-choices/store-choices.spec.ts",
+        "hash": "8045240686284687358"
+      },
+      {
+        "file": "src/app/pages/public/store-choices/store-choices.ts",
+        "hash": "10797288123757096025"
+      },
+      {
+        "file": "src/environments/environment.development.ts",
+        "hash": "6844224244163814232"
+      },
+      {
+        "file": "src/environments/environment.ts",
+        "hash": "13776251814812378341"
+      },
+      {
+        "file": "src/index.html",
+        "hash": "18110963174216012518"
+      },
+      {
+        "file": "src/main.ts",
+        "hash": "10405740721546735325"
+      },
+      {
+        "file": "src/styles.css",
+        "hash": "15478471921854503429"
+      },
+      {
+        "file": "tsconfig.app.json",
+        "hash": "4322136920229727753"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "6105011336134178291"
+      },
+      {
+        "file": "tsconfig.spec.json",
+        "hash": "7244135782862428369"
+      }
+    ]
+  },
+  "externalNodesHash": "9999220208026291223"
+}

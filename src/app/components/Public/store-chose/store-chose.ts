@@ -16,7 +16,7 @@ import {
   lucideBuilding2,
   lucideSparkles
 } from '@ng-icons/lucide';
-import { AuthUsers } from '../../../core/services/auth-User';
+import { AuthUsers } from '../../../core/services/auth-Tenant';
 import { TenantContextService } from '../../../core/services/tenant-context';
 import { Tenant } from '../../../core/models/tenant';
 
@@ -48,6 +48,8 @@ export class StoreChose implements OnInit {
   protected isLoading = signal<boolean>(true);
   protected tenants = signal<Tenant[]>([]);
   protected userName = signal<string>('Vendeur');
+  protected managingTenantId = signal<string | null>(null);
+  protected manageError = signal('');
 
   ngOnInit(): void {
     this.loadStores();
@@ -79,9 +81,18 @@ export class StoreChose implements OnInit {
     });
   }
 
-  selectStoreAndManage(tenant: Tenant){
+  selectStoreAndManage(tenant: Tenant): void {
     this.tenantContext.setTenant(tenant);
-    this.router.navigate(['/admin']);
+    this.managingTenantId.set(tenant.id);
+    this.manageError.set('');
+
+    this.authUsers.getTenantSsoLoginUrl(tenant.id).subscribe({
+      next: ({ sso_url }) => window.location.assign(sso_url),
+      error: () => {
+        this.managingTenantId.set(null);
+        this.manageError.set('Impossible d’ouvrir l’administration de cette boutique. Vérifiez que vous en êtes propriétaire et réessayez.');
+      },
+    });
   }
 
   selectStoreAndView(tenant: Tenant){

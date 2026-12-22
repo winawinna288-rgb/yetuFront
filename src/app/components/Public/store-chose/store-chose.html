@@ -36,6 +36,9 @@
       <p class="text-muted-foreground mt-2 text-sm sm:text-base leading-relaxed">
         Sélectionnez la boutique avec laquelle vous souhaitez interagir pour voir ses produits, ou accédez directement à son tableau de bord d'administration.
       </p>
+      @if (manageError()) {
+        <p class="mt-4 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive" role="alert">{{ manageError() }}</p>
+      }
     </div>
 
     <!-- Loading Skeleton -->
@@ -119,9 +122,10 @@
               <button
                 hlmBtn
                 (click)="selectStoreAndManage(tenant)"
+                [disabled]="managingTenantId() === tenant.id"
                 class="w-full flex items-center justify-center gap-2 cursor-pointer font-semibold shadow-xs"
               >
-                <span>Gérer l'admin</span>
+                <span>{{ managingTenantId() === tenant.id ? 'Ouverture…' : "Gérer l'admin" }}</span>
                 <ng-icon name="lucideArrowRight" class="text-sm" />
               </button>
 

@@ -1,0 +1,81 @@
+<section class="space-y-6">
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[.18em] text-muted-foreground">Vue d’ensemble</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight">Tableau de bord</h1>
+      <p class="mt-2 text-sm text-muted-foreground">Suivez les indicateurs et les dernières mises à jour de votre boutique.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a hlmBtn variant="outline" routerLink="/admin/products">Voir les produits</a>
+      <a hlmBtn [href]="filamentCreateUrl" target="_blank" rel="noopener noreferrer">Créer un produit</a>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Chargement du tableau de bord">
+      @for (card of [1, 2, 3, 4, 5, 6]; track card) {
+        <div class="space-y-3 rounded-xl border bg-card p-5">
+          <hlm-skeleton class="h-4 w-32" />
+          <hlm-skeleton class="h-8 w-24" />
+          <hlm-skeleton class="h-3 w-40" />
+        </div>
+      }
+      <span class="sr-only">Chargement des indicateurs…</span>
+    </div>
+    <div class="space-y-3 rounded-xl border bg-card p-5" aria-hidden="true">
+      <hlm-skeleton class="h-5 w-48" />
+      @for (row of [1, 2, 3, 4]; track row) { <hlm-skeleton class="h-10 w-full" /> }
+    </div>
+  } @else if (error()) {
+    <div class="rounded-xl border border-destructive/40 bg-destructive/5 p-5" role="alert">
+      <p class="text-sm text-destructive">{{ error() }}</p>
+      <button hlmBtn variant="outline" type="button" class="mt-4" (click)="load()">Réessayer</button>
+    </div>
+  } @else {
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      @for (metric of metrics(); track metric.label) {
+        <article class="rounded-xl border bg-card p-5 shadow-sm shadow-black/5">
+          <p class="text-sm font-medium text-muted-foreground">{{ metric.label }}</p>
+          <p class="mt-3 text-3xl font-semibold tracking-tight">{{ metric.value }}</p>
+          <p class="mt-2 text-xs text-muted-foreground">{{ metric.detail }}</p>
+        </article>
+      }
+    </div>
+
+    <section class="overflow-hidden rounded-xl border bg-card">
+      <header class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
+        <div>
+          <h2 class="font-semibold">Produits récents</h2>
+          <p class="mt-1 text-sm text-muted-foreground">Les derniers produits ajoutés à la boutique.</p>
+        </div>
+        <a hlmBtn variant="ghost" routerLink="/admin/products">Tous les produits</a>
+      </header>
+
+      @if (!recentProducts().length) {
+        <div class="p-8 text-center">
+          <p class="font-medium">Aucun produit pour le moment</p>
+          <p class="mt-1 text-sm text-muted-foreground">Les produits créés dans Filament apparaîtront ici.</p>
+        </div>
+      } @else {
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead class="bg-muted/50 text-muted-foreground">
+              <tr><th class="px-5 py-3 font-medium">Produit</th><th class="px-5 py-3 font-medium">Référence</th><th class="px-5 py-3 font-medium">Prix</th><th class="px-5 py-3 font-medium">Stock</th><th class="px-5 py-3 font-medium">Statut</th></tr>
+            </thead>
+            <tbody class="divide-y">
+              @for (product of recentProducts(); track product.id) {
+                <tr>
+                  <td class="px-5 py-3 font-medium">{{ product.nom }}</td>
+                  <td class="px-5 py-3 text-muted-foreground">{{ product.reference || product.sku || '—' }}</td>
+                  <td class="px-5 py-3">{{ product.prix }}</td>
+                  <td class="px-5 py-3">{{ product.stock }}</td>
+                  <td class="px-5 py-3"><span class="rounded-full bg-muted px-2.5 py-1 text-xs font-medium">{{ product.statut }}</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</section>

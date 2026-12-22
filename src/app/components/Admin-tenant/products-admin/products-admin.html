@@ -1,0 +1,150 @@
+<section class="space-y-6">
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[.18em] text-muted-foreground">Catalogue</p>
+      <h1 class="mt-2 text-3xl font-semibold">Produits</h1>
+      <p class="mt-2 text-sm text-muted-foreground">Consultez les produits de cette boutique. La création et la modification s’ouvrent dans le panneau vendeur Filament.</p>
+    </div>
+    <a hlmBtn [href]="filamentCreateUrl" target="_blank" rel="noopener noreferrer">Créer un produit</a>
+  </header>
+
+  @if (error()) {
+    <p role="alert" class="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <div class="space-y-3 rounded-xl border p-4" role="status" aria-label="Chargement des produits">
+      <div class="grid grid-cols-6 gap-4 border-b pb-3">@for (column of [1, 2, 3, 4, 5, 6]; track column) { <hlm-skeleton class="h-4 w-full" /> }</div>
+      @for (row of [1, 2, 3, 4, 5]; track row) { <div class="grid grid-cols-6 items-center gap-4 py-2">@for (column of [1, 2, 3, 4, 5, 6]; track column) { <hlm-skeleton class="h-5 w-full" /> }</div> }
+      <span class="sr-only">Chargement du catalogue…</span>
+    </div>
+  } @else if (!products().length) {
+    <div class="rounded-xl border border-dashed p-10 text-center">
+      <p class="font-medium">Aucun produit pour le moment</p>
+      <p class="mt-1 text-sm text-muted-foreground">Créez un produit dans le panneau Filament pour le voir apparaître ici.</p>
+      <a hlmBtn [href]="filamentCreateUrl" target="_blank" rel="noopener noreferrer" class="mt-4">Créer un produit</a>
+    </div>
+  } @else if (!filteredProducts().length) {
+    <div class="rounded-xl border border-dashed p-10 text-center">
+      <p class="font-medium">Aucun produit ne correspond à ces filtres</p>
+      <button hlmBtn variant="outline" type="button" class="mt-4" (click)="clearFilters()">Effacer les filtres</button>
+    </div>
+  } @else {
+    <section class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm" aria-label="Tableau des produits">
+      <div class="flex flex-col gap-3 border-b border-border p-4 lg:flex-row lg:items-center">
+        <label class="w-full sm:max-w-sm sm:flex-none">
+          <span class="sr-only">Rechercher un produit</span>
+          <input hlmInput type="search" class="w-full" placeholder="Rechercher par nom, référence ou slug…" [value]="searchTerm()" (input)="setSearchTerm($event)" />
+        </label>
+        <div class="grid gap-2 sm:grid-cols-2 lg:flex">
+          <div hlmSelect class="min-w-40" [value]="statusFilter()" (valueChange)="setStatusFilter($event)">
+            <button type="button" hlmSelectTrigger class="w-full"><hlm-select-value placeholder="Tous les statuts" /></button>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="all">Tous les statuts</hlm-select-item>
+              <hlm-select-item value="publie">Publié</hlm-select-item>
+              <hlm-select-item value="brouillon">Brouillon</hlm-select-item>
+              <hlm-select-item value="out_of_stock">Rupture</hlm-select-item>
+              <hlm-select-item value="discontinued">Retiré</hlm-select-item>
+            </hlm-select-content>
+          </div>
+          <div hlmSelect class="min-w-40" [value]="stockFilter()" (valueChange)="setStockFilter($event)">
+            <button type="button" hlmSelectTrigger class="w-full"><hlm-select-value placeholder="Tous les stocks" /></button>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="all">Tous les stocks</hlm-select-item>
+              <hlm-select-item value="available">Disponible</hlm-select-item>
+              <hlm-select-item value="low">Stock faible (1–5)</hlm-select-item>
+              <hlm-select-item value="empty">Épuisé</hlm-select-item>
+            </hlm-select-content>
+          </div>
+          <button hlmBtn variant="outline" type="button" [hlmDropdownMenuTrigger]="columnsMenu">Colonnes</button>
+          <ng-template #columnsMenu>
+            <hlm-dropdown-menu class="min-w-48 rounded-xl">
+              <hlm-dropdown-menu-label>Colonnes visibles</hlm-dropdown-menu-label>
+              <hlm-dropdown-menu-separator />
+              @for (column of tableColumns; track column.key) {
+                <button hlmDropdownMenuItem type="button" (click)="toggleColumn(column.key)">
+                  <span class="inline-flex size-4 items-center justify-center rounded border border-border text-xs">{{ isColumnVisible(column.key) ? '✓' : '' }}</span>
+                  {{ column.label }}
+                </button>
+              }
+            </hlm-dropdown-menu>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 text-xs text-muted-foreground">
+        <span>{{ filteredProducts().length }} produit(s) sur cette page</span>
+        <span aria-live="polite">{{ selectedProductIds().size }} sélectionné(s)</span>
+      </div>
+
+      <div hlmTableContainer>
+        <table hlmTable class="min-w-[780px] text-left text-sm">
+          <thead hlmTHead class="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+            <tr hlmTr>
+              <th hlmTh class="w-12 px-4 py-3">
+                <input type="checkbox" class="size-4 rounded border-border accent-primary" [checked]="allFilteredProductsSelected()" aria-label="Sélectionner tous les produits affichés" (change)="toggleFilteredSelection()" />
+              </th>
+              @for (column of tableColumns; track column.key) {
+                @if (isColumnVisible(column.key)) {
+                  <th hlmTh class="px-3 py-3" [attr.aria-sort]="sortKey() === column.key ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : 'none'">
+                    <button type="button" class="inline-flex items-center gap-2 font-semibold hover:text-foreground" (click)="sortBy(column.key)">{{ column.label }}<span aria-hidden="true">{{ sortIndicator(column.key) }}</span></button>
+                  </th>
+                }
+              }
+              <th hlmTh class="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody hlmTBody class="divide-y divide-border">
+            @for (product of filteredProducts(); track product.id) {
+              <tr hlmTr class="transition-colors hover:bg-muted/30" [class.bg-muted/40]="isProductSelected(product.id)">
+                <td hlmTd class="px-4 py-3">
+                  <input type="checkbox" class="size-4 rounded border-border accent-primary" [checked]="isProductSelected(product.id)" [attr.aria-label]="'Sélectionner ' + product.nom" (change)="toggleProductSelection(product.id)" />
+                </td>
+                @for (column of tableColumns; track column.key) {
+                  @if (isColumnVisible(column.key)) {
+                    <td hlmTd class="max-w-64 px-3 py-3" [class.text-muted-foreground]="column.key === 'slug'">
+                      @switch (column.key) {
+                        @case ('nom') { <span class="font-medium text-foreground">{{ product.nom }}</span> }
+                        @case ('reference') { {{ product.reference || product.sku || '—' }} }
+                        @case ('slug') { <span class="block truncate">{{ product.slug }}</span> }
+                        @case ('prix') { <span class="font-medium text-foreground">{{ product.prix | currency:'EUR':'symbol':'1.2-2' }}</span> }
+                        @case ('stock') { <span [class.text-destructive]="product.stock <= 0" [class.text-amber-600]="product.stock > 0 && product.stock <= 5">{{ product.stock }}</span> }
+                        @case ('statut') { <span class="inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground">{{ formatStatus(product.statut) }}</span> }
+                      }
+                    </td>
+                  }
+                }
+                <td hlmTd class="px-4 py-3 text-right">
+                  <div class="flex justify-end gap-2">
+                    <a hlmBtn variant="outline" size="sm" [href]="filamentEditUrl(product.id)" target="_blank" rel="noopener noreferrer">Modifier</a>
+                    <button hlmBtn variant="destructive" size="sm" type="button" [hlmAlertDialogTriggerFor]="deleteDialog" (click)="askDelete(product)">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <nav class="flex flex-wrap items-center justify-end gap-3 text-sm" aria-label="Pagination produits">
+      <button hlmBtn variant="outline" type="button" (click)="changePage(page() - 1)" [disabled]="page() <= 1">Précédent</button>
+      <span>Page {{ page() }} / {{ lastPage() }}</span>
+      <button hlmBtn variant="outline" type="button" (click)="changePage(page() + 1)" [disabled]="page() >= lastPage()">Suivant</button>
+    </nav>
+  }
+
+  <hlm-alert-dialog #deleteDialog>
+    <ng-template hlmAlertDialogPortal>
+      <hlm-alert-dialog-content>
+        <hlm-alert-dialog-header>
+          <h2 hlmAlertDialogTitle>Supprimer ce produit ?</h2>
+          <p hlmAlertDialogDescription>Le produit « {{ pendingDelete()?.nom }} » sera supprimé de la boutique.</p>
+        </hlm-alert-dialog-header>
+        <hlm-alert-dialog-footer>
+          <button hlmAlertDialogCancel [disabled]="deleting()">Annuler</button>
+          <button hlmAlertDialogAction variant="destructive" [disabled]="deleting()" (click)="confirmDelete(deleteDialog)">@if (deleting()) { <hlm-spinner aria-label="Suppression en cours" /> }{{ deleting() ? 'Suppression…' : 'Supprimer' }}</button>
+        </hlm-alert-dialog-footer>
+      </hlm-alert-dialog-content>
+    </ng-template>
+  </hlm-alert-dialog>
+</section>

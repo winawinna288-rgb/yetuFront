@@ -1,0 +1,20 @@
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { SignupForm } from './register';
+
+@Component({
+	selector: 'spartan-signup-simple',
+	imports: [SignupForm ],
+	encapsulation: ViewEncapsulation.None,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: {
+		class: 'block',
+	},
+	template: `
+		<div class="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+			<div class="w-full max-w-sm">
+				<spartan-simple-signup-form />
+			</div>
+		</div>
+	`,
+})
+export default class SignupSimplePage {}

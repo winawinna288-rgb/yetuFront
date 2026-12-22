@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
 	lucideBadgeCheck,
@@ -33,7 +33,7 @@ import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 				<button hlmSidebarMenuButton size="lg" [hlmDropdownMenuTrigger]="menu" [side]="_menuSide()" align="end">
 					<hlm-avatar class="rounded-lg">
 						<img [src]="u.avatar" [alt]="u.name" hlmAvatarImage />
-						<span class="rounded-lg bg-[#FD005B] text-white" hlmAvatarFallback>RG</span>
+						<span class="rounded-lg bg-emerald-600 text-white" hlmAvatarFallback>{{ initials() }}</span>
 					</hlm-avatar>
 					<div class="grid flex-1 text-left text-sm leading-tight">
 						<span class="truncate font-medium">{{ u.name }}</span>
@@ -50,7 +50,7 @@ import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 					<div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
 						<hlm-avatar class="rounded-lg">
 							<img [src]="u.avatar" [alt]="u.name" hlmAvatarImage />
-							<span class="rounded-lg bg-[#FD005B] text-white" hlmAvatarFallback>RG</span>
+							<span class="rounded-lg bg-emerald-600 text-white" hlmAvatarFallback>{{ initials() }}</span>
 						</hlm-avatar>
 						<div class="grid flex-1 text-left text-sm leading-tight">
 							<span class="truncate font-medium">{{ u.name }}</span>
@@ -62,18 +62,18 @@ import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 				<hlm-dropdown-menu-group>
 					<button hlmDropdownMenuItem>
 						<ng-icon name="lucideSparkles" />
-						Upgrade to Pro
+						Compte administrateur
 					</button>
 				</hlm-dropdown-menu-group>
 				<hlm-dropdown-menu-separator />
 				<hlm-dropdown-menu-group>
 					<button hlmDropdownMenuItem>
 						<ng-icon name="lucideBadgeCheck" />
-						Account
+						Compte
 					</button>
 					<button hlmDropdownMenuItem>
 						<ng-icon name="lucideCreditCard" />
-						Billing
+						Facturation
 					</button>
 					<button hlmDropdownMenuItem>
 						<ng-icon name="lucideBell" />
@@ -83,7 +83,7 @@ import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 				<hlm-dropdown-menu-separator />
 				<button hlmDropdownMenuItem>
 					<ng-icon name="lucideLogOut" />
-					Log out
+					Déconnexion
 				</button>
 			</hlm-dropdown-menu>
 		</ng-template>
@@ -98,4 +98,7 @@ export class NavUser {
 		email: string;
 		avatar: string;
 	}>();
+	protected readonly initials = computed(() =>
+		this.user().name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join('') || 'AD',
+	);
 }

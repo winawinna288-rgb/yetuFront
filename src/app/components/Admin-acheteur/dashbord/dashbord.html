@@ -1,0 +1,65 @@
+<section class="space-y-7">
+  @if (loading()) {
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" role="status" aria-label="Chargement du résumé">
+      @for (card of [1, 2, 3, 4]; track card) {
+        <article class="space-y-3 rounded-2xl border border-slate-200/70 bg-white/80 p-5 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/70"><hlm-skeleton class="h-4 w-28" /><hlm-skeleton class="h-8 w-16" /><hlm-skeleton class="h-3 w-32" /></article>
+      }
+      <span class="sr-only">Chargement de votre résumé…</span>
+    </section>
+  } @else if (error()) {
+    <p class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300" role="alert">{{ error() }}</p>
+  } @else if (dashboard(); as data) {
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Résumé du compte">
+      <article class="group rounded-2xl border border-slate-200/70 bg-white/85 p-5 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 dark:border-slate-800/80 dark:bg-slate-900/75">
+        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Commandes</p><p class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{{ data.stats['orders_count'] ?? 0 }}</p><p class="mt-1 text-xs text-slate-400">{{ data.stats['completed_orders'] ?? 0 }} terminée(s)</p>
+      </article>
+      <article class="group rounded-2xl border border-slate-200/70 bg-white/85 p-5 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-500/5 dark:border-slate-800/80 dark:bg-slate-900/75">
+        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Liste de souhaits</p><p class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{{ data.stats['wishlist_items_count'] ?? 0 }}</p><p class="mt-1 text-xs text-slate-400">{{ data.wishlist?.nom ?? 'Ma liste' }}</p>
+      </article>
+      <article class="group rounded-2xl border border-slate-200/70 bg-white/85 p-5 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-amber-500/5 dark:border-slate-800/80 dark:bg-slate-900/75">
+        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Points fidélité</p><p class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{{ data.stats['loyalty_points'] ?? 0 }}</p><p class="mt-1 text-xs text-slate-400">{{ data.loyalty?.niveau_libelle ?? data.stats['loyalty_level'] ?? 'Bronze' }}</p>
+      </article>
+      <article class="group rounded-2xl border border-slate-200/70 bg-white/85 p-5 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/5 dark:border-slate-800/80 dark:bg-slate-900/75">
+        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Retours en cours</p><p class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{{ data.stats['pending_returns_count'] ?? 0 }}</p><p class="mt-1 text-xs text-slate-400">{{ data.stats['addresses_count'] ?? 0 }} adresse(s) enregistrée(s)</p>
+      </article>
+    </section>
+
+    <section class="grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
+      <article class="overflow-hidden rounded-3xl border border-slate-200/70 bg-white/85 shadow-sm backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/75">
+        <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 dark:border-slate-800 sm:px-6">
+          <div><h3 class="font-semibold text-slate-900 dark:text-white">Commandes récentes</h3><p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Suivez l’avancement de vos derniers achats.</p></div>
+          <a routerLink="/admin-acheteur/orders" hlmBtn variant="outline" size="sm" class="rounded-xl border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-900 dark:text-emerald-300 dark:hover:bg-emerald-950/30">Tout voir</a>
+        </header>
+        @if (!data.recentOrders.length) {
+          <p class="m-5 rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">Aucune commande récente pour le moment.</p>
+        } @else {
+          <ul class="divide-y divide-slate-100 dark:divide-slate-800">
+            @for (order of data.recentOrders; track order.id) {
+              <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40 sm:px-6">
+                <div class="min-w-0"><p class="truncate font-semibold text-slate-800 dark:text-slate-100">{{ order.numero_commande || order.id }}</p><p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ order.created_at | date:'mediumDate' }} · {{ order.lignes_count ?? order.lignes?.length ?? 0 }} article(s)</p></div>
+                <div class="flex items-center gap-3"><span [class]="'rounded-full px-2.5 py-1 text-xs font-medium capitalize ' + statusTone(order.statut)">{{ statusLabel(order.statut) }}</span><span class="text-sm font-semibold text-slate-900 dark:text-white">{{ order.total | number:'1.0-2' }} €</span></div>
+              </li>
+            }
+          </ul>
+        }
+      </article>
+
+      <aside class="space-y-5">
+        <article class="rounded-3xl border border-slate-200/70 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/75">
+          <h3 class="font-semibold text-slate-900 dark:text-white">Fidélité</h3>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ data.loyalty?.niveau_libelle ?? data.stats['loyalty_level'] ?? 'Niveau Bronze' }}</p>
+          <div class="mt-5 flex items-end justify-between"><span class="text-3xl font-bold text-slate-900 dark:text-white">{{ data.stats['loyalty_points'] ?? 0 }}</span><span class="text-sm text-slate-500">points</span></div>
+          <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-linear-to-r from-amber-400 to-amber-600" [style.width.%]="loyaltyProgress(data.stats['loyalty_points'])"></div></div>
+          <a routerLink="/admin-acheteur/loyalty" hlmBtn variant="outline" class="mt-4 w-full rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50 dark:border-amber-900 dark:text-amber-300 dark:hover:bg-amber-950/30">Voir mes points</a>
+        </article>
+        <article class="rounded-3xl border border-slate-200/70 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/75">
+          <h3 class="font-semibold text-slate-900 dark:text-white">Accès rapides</h3>
+          <div class="mt-4 grid gap-2">
+            <a routerLink="/admin-acheteur/wishlist" class="rounded-xl border border-slate-200 p-3 text-sm font-medium text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 dark:border-slate-800 dark:text-slate-300 dark:hover:border-rose-900 dark:hover:bg-rose-950/20">Mes favoris</a>
+            <a routerLink="/admin-acheteur/addresses" class="rounded-xl border border-slate-200 p-3 text-sm font-medium text-slate-700 transition hover:border-emerald-200 hover:bg-emerald-50 dark:border-slate-800 dark:text-slate-300 dark:hover:border-emerald-900 dark:hover:bg-emerald-950/20">Mes adresses</a>
+          </div>
+        </article>
+      </aside>
+    </section>
+  }
+</section>
